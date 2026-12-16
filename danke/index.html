@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vielen Dank! – Irmgards Rezeptheft</title>
+<meta name="description" content="Danke für Ihre Bestellung bei Irmgards Rezeptheft.">
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="icon" href="../img/irmgard.jpg">
+<style>
+
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--soft:#fbf3e6;--ink:#241a16;--mute:#5c4b40;--red:#7d1a1a;--green:#1f4d36;--gold:#c9a14a;--line:#e6d8bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(36px,6vw,72px) 0}
+.soft{background:var(--soft)}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.12;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5.4vw,50px)}
+h2{font-size:clamp(28px,4vw,38px);color:var(--green)}
+h3{font-size:24px;color:var(--green)}
+p{margin:0 0 1em}
+.top{background:var(--green);color:#fbf3e6;text-align:center;font-size:17px;padding:10px 16px}
+.hero{background:var(--green);color:#fbf3e6;padding:clamp(24px,4vw,40px) 0 clamp(36px,6vw,64px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:#e8d9b0;margin-bottom:14px}
+.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--gold)}
+.hero .prod{border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.35);margin:18px 0}
+.hero .offer{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.hero .offer .was{color:#cfdccb;white-space:normal;font-size:17px}
+.hero .offer .price{font-size:36px}
+@media(max-width:680px){.hero .prod{max-width:300px;margin:14px auto}}
+.pay{text-align:center;font-size:16px;margin:12px 0 0;color:#e8efe4}
+.alt{text-align:center;font-size:17px;margin:10px 0 0}.alt a{color:#fff}
+.post{display:grid;gap:18px;margin-top:10px}
+@media(min-width:760px){.post{grid-template-columns:1fr 1fr}}
+.note{margin:0;position:relative;background:#fffdf6 repeating-linear-gradient(transparent 0 31px,#e9dfcb 31px 32px);border:1px solid var(--line);border-radius:4px;padding:26px 20px 16px;box-shadow:0 3px 10px rgba(60,40,20,.12)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(201,161,74,.45)}
+.note.n1{transform:rotate(-1.2deg)}.note.n2{transform:rotate(.8deg)}.note.n3{transform:rotate(-.6deg)}.note.n4{transform:rotate(1.1deg)}.note.n5{transform:rotate(-.9deg)}
+.note blockquote{margin:0;font-family:Lora,Georgia,serif;font-style:italic;font-size:20px;line-height:32px;color:var(--ink)}
+.note figcaption{margin-top:8px;font-weight:700;color:var(--green);font-size:17px;line-height:1.3}
+.note figcaption span{font-weight:400;color:var(--mute);font-size:15px}
+.proof{display:grid;gap:14px}
+.proof blockquote{margin:0;background:var(--bg);border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;font-size:19px}
+.proof cite{display:block;font-style:normal;font-size:15px;color:var(--mute);margin-top:4px}
+.num{font-family:Lora,serif;font-size:34px;font-weight:700;color:var(--green);line-height:1}
+.hero h1{color:#fff;font-size:clamp(30px,5vw,46px)}
+.hero .sub{font-size:20px;color:#e8efe4;margin:0}
+.buy{display:block;text-align:center;background:var(--gold);color:#241a16;font-weight:700;font-size:22px;text-decoration:none;padding:18px 16px;border-radius:12px;box-shadow:0 4px 0 #9b7a2f;min-height:44px}
+.buy:hover{filter:brightness(1.05)}.buy:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.buy.ghost{background:#fff;border:2px solid var(--green);color:var(--green);box-shadow:none}
+.price{font-family:Lora,serif;font-size:40px;font-weight:700;white-space:nowrap;line-height:1}
+.was{font-size:18px;color:var(--mute);white-space:nowrap}
+.cards{display:grid;gap:22px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+.card>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card.side{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.card.side>img{aspect-ratio:auto;height:100%;min-height:240px}
+.card .in{padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0}
+.card ul{margin:0;padding-left:1.1em}
+.card .row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.card.best{border:3px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.tag{align-self:flex-start;background:var(--gold);color:#241a16;font-size:15px;font-weight:700;padding:4px 12px;border-radius:99px}
+.tag.g{background:var(--green);color:#fff}.tag.r{background:var(--red);color:#fff}
+.card.xmas h3{color:var(--red)}
+.trick{background:var(--bg);border-left:6px solid var(--red);border-radius:0 12px 12px 0;padding:20px 22px;margin:20px 0}
+.trick p{margin:.4em 0}.trick b{color:var(--red)}
+.free{display:inline-block;background:var(--green);color:#fff;font-size:15px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.photo{border-radius:12px;margin:18px 0;aspect-ratio:16/9;object-fit:cover;width:100%}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pages img{border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.15);background:#fff}
+.pages p{font-size:16px;color:var(--mute);margin-top:8px;text-align:center}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding:10px 0 10px 40px;border-bottom:1px solid var(--line);position:relative}
+ul.check li::before{content:"✓";position:absolute;left:4px;top:8px;color:var(--green);font-weight:700;font-size:24px}
+table{border-collapse:collapse;width:100%;font-size:18px;margin:10px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{background:var(--green);color:#fff}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.guar{display:flex;gap:16px;align-items:center;font-size:18px}
+.seal{flex:none;width:80px;height:80px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;line-height:1.05;text-align:center;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer;font-size:20px;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--gold)}
+details p{margin:.6em 0 0}
+footer{background:#241a16;color:#d9c9b3;font-size:16px;padding:36px 0}
+footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
+.fine{font-size:16px;color:var(--mute)}
+@media(max-width:680px){.card.side{grid-template-columns:minmax(0,1fr)}.card.side>img{min-height:0;aspect-ratio:16/9}.pages{grid-template-columns:minmax(0,1fr)}.pages img{max-width:340px;margin:0 auto}}
+@media(prefers-reduced-motion:no-preference){.buy{transition:transform .15s}.buy:active{transform:translateY(3px)}}
+
+.step{background:var(--gold);color:#241a16;text-align:center;font-weight:700;font-size:17px;padding:10px 16px}
+.ok{background:#e7f1e9;border:2px solid var(--green);border-radius:12px;padding:14px 18px;margin:0 0 22px;font-size:18px}
+.box{background:var(--bg);border:3px solid var(--gold);border-radius:16px;padding:22px;margin:24px 0;box-shadow:0 10px 28px rgba(0,0,0,.12)}
+#hotmart-sales-funnel{min-height:120px}
+.skip{text-align:center;font-size:16px;color:var(--mute);margin-top:14px}.skip a{color:var(--mute)}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid2 img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+td:last-child,th:last-child{text-align:left;white-space:normal}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="../img/irmgard.jpg" alt="Irmgard, die Erzählfigur des Kanals">Irmgards Rezeptheft</div>
+    <h1>Vielen Dank, meine Lieben!</h1>
+    <p class="sub">Ihre Bestellung ist angekommen. Ich wünsche Ihnen viel Freude beim Kochen und Backen.</p>
+  </div>
+</header>
+<section class="band">
+  <div class="wrap">
+    <h2>So kommen Sie an Ihre Hefte</h2>
+    <ul class="check">
+      <li>Hotmart schickt Ihnen gleich eine E-Mail mit dem Zugang. Darin steht ein Knopf zum Öffnen.</li>
+      <li>Keine E-Mail da? Bitte auch im Spam-Ordner nachsehen. Absender ist Hotmart.</li>
+      <li>Die PDFs können Sie herunterladen, ausdrucken oder am Handy lesen.</li>
+      <li>Probleme oder Fragen? Schreiben Sie mir: <a href="mailto:dividirenvato@gmail.com">dividirenvato@gmail.com</a></li>
+    </ul>
+    <p style="margin-top:24px">Und wenn ein Trick geklappt hat: Erzählen Sie es mir gern in den Kommentaren unter den Videos.</p>
+    <p><i>Ihre Irmgard</i></p>
+    <p><a class="buy ghost" href="../">Zurück zu allen Heften</a></p>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Irmgards Rezeptheft · Irmgard ist eine erfundene Erzählfigur des YouTube-Kanals. Die Rezepte sind traditionell und wurden nicht in einer Testküche geprüft. Alle Angaben ohne Gewähr.</p>
+    <h4>Impressum</h4>
+    <p data-impressum>Angaben gemäß § 5 DDG:<br>
+    Davi Lobato<br>
+    c/o INSPIRATION4U MEDIA LLC<br>
+    6751 Forum Dr, Ste 240<br>
+    Orlando, FL 32821<br>
+    USA<br>
+    E-Mail: <a href="mailto:dividirenvato@gmail.com" style="color:inherit">dividirenvato@gmail.com</a></p>
+    <p>Verantwortlich für den Inhalt: Davi Lobato (Anschrift wie oben).<br>
+    Der Verkauf und die Zahlungsabwicklung erfolgen über Hotmart.<br>
+    Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    <h4>Datenschutz</h4>
+    <p>Diese Seite setzt keine Cookies. Um zu sehen, wie viele Menschen die Seite besuchen, nutzen wir den Besucherzähler GoatCounter (goatcounter.com). Gezählt werden nur anonyme Seitenaufrufe (aufgerufene Seite, Herkunftsseite, Browser, Bildschirmgröße und Land) sowie anonyme Klicks auf die Kaufen-Knöpfe. Es werden keine Cookies gesetzt, keine IP-Adressen gespeichert und keine Nutzerprofile erstellt. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Die Bezahlung läuft über Hotmart; dort gilt die Datenschutzerklärung von Hotmart.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://irmgard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

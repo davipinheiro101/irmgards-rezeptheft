@@ -27,10 +27,29 @@ h3{font-size:24px;color:var(--green)}
 p{margin:0 0 1em}
 .top{background:var(--green);color:#fbf3e6;text-align:center;font-size:17px;padding:10px 16px}
 .hero{background:var(--green);color:#fbf3e6;padding:clamp(24px,4vw,40px) 0 clamp(36px,6vw,64px)}
-.hero .grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
-.hero img{border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 18%;border:4px solid var(--gold)}
-.hero h1{color:#fff}
-.hero .sub{font-size:22px;color:#e8efe4;margin:0}
+.brand{display:flex;align-items:center;gap:12px;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:#e8d9b0;margin-bottom:14px}
+.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--gold)}
+.hero .prod{border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.35);margin:18px 0}
+.hero .offer{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.hero .offer .was{color:#cfdccb;white-space:normal;font-size:17px}
+.hero .offer .price{font-size:36px}
+@media(max-width:680px){.hero .prod{max-width:300px;margin:14px auto}}
+.pay{text-align:center;font-size:16px;margin:12px 0 0;color:#e8efe4}
+.alt{text-align:center;font-size:17px;margin:10px 0 0}.alt a{color:#fff}
+.post{display:grid;gap:18px;margin-top:10px}
+@media(min-width:760px){.post{grid-template-columns:1fr 1fr}}
+.note{margin:0;position:relative;background:#fffdf6 repeating-linear-gradient(transparent 0 31px,#e9dfcb 31px 32px);border:1px solid var(--line);border-radius:4px;padding:26px 20px 16px;box-shadow:0 3px 10px rgba(60,40,20,.12)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(201,161,74,.45)}
+.note.n1{transform:rotate(-1.2deg)}.note.n2{transform:rotate(.8deg)}.note.n3{transform:rotate(-.6deg)}.note.n4{transform:rotate(1.1deg)}.note.n5{transform:rotate(-.9deg)}
+.note blockquote{margin:0;font-family:Lora,Georgia,serif;font-style:italic;font-size:20px;line-height:32px;color:var(--ink)}
+.note figcaption{margin-top:8px;font-weight:700;color:var(--green);font-size:17px;line-height:1.3}
+.note figcaption span{font-weight:400;color:var(--mute);font-size:15px}
+.proof{display:grid;gap:14px}
+.proof blockquote{margin:0;background:var(--bg);border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;font-size:19px}
+.proof cite{display:block;font-style:normal;font-size:15px;color:var(--mute);margin-top:4px}
+.num{font-family:Lora,serif;font-size:34px;font-weight:700;color:var(--green);line-height:1}
+.hero h1{color:#fff;font-size:clamp(30px,5vw,46px)}
+.hero .sub{font-size:20px;color:#e8efe4;margin:0}
 .buy{display:block;text-align:center;background:var(--gold);color:#241a16;font-weight:700;font-size:22px;text-decoration:none;padding:18px 16px;border-radius:12px;box-shadow:0 4px 0 #9b7a2f;min-height:44px}
 .buy:hover{filter:brightness(1.05)}.buy:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .buy.ghost{background:#fff;border:2px solid var(--green);color:var(--green);box-shadow:none}
@@ -72,27 +91,28 @@ details p{margin:.6em 0 0}
 footer{background:#241a16;color:#d9c9b3;font-size:16px;padding:36px 0}
 footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
 .fine{font-size:16px;color:var(--mute)}
-@media(max-width:680px){.card.side{grid-template-columns:minmax(0,1fr)}.card.side>img{min-height:0;aspect-ratio:16/9}.pages{grid-template-columns:minmax(0,1fr)}.pages img{max-width:340px;margin:0 auto}.hero .grid{grid-template-columns:minmax(0,1fr);text-align:center}.hero img{width:150px;margin:0 auto}}
+@media(max-width:680px){.card.side{grid-template-columns:minmax(0,1fr)}.card.side>img{min-height:0;aspect-ratio:16/9}.pages{grid-template-columns:minmax(0,1fr)}.pages img{max-width:340px;margin:0 auto}}
 @media(prefers-reduced-motion:no-preference){.buy{transition:transform .15s}.buy:active{transform:translateY(3px)}}
 </style>
 </head>
 <body>
 
-<div class="top">Irmgards Rezeptheft · alle Hefte an einem Ort</div>
-
 <header class="hero">
-  <div class="wrap grid">
-    <img src="img/irmgard.jpg" alt="Irmgard, die Erzählfigur des Kanals">
-    <div>
-      <h1>Die alten Küchentricks, die früher jede Mutter kannte</h1>
-      <p class="sub">Damit Kartoffeln, Braten, Soßen und Kuchen wieder gelingen. Als PDF zum Ausdrucken und fürs Handy, in großer Schrift.</p>
-    </div>
+  <div class="wrap">
+    <div class="brand"><img src="img/irmgard.jpg" alt="Irmgard, die Erzählfigur des Kanals">Irmgards Rezeptheft · die Hefte zum Kanal</div>
+    <h1>Nie wieder matschige Kartoffeln, trockener Braten oder Soße mit Klümpchen</h1>
+    <p class="sub">Bei jedem alten Trick steht der Fehler, der Grund und was Sie stattdessen tun. Als PDF, in großer Schrift.</p>
+    <img class="prod" src="img/bundle.jpg" alt="Die beiden Titelbilder: Die alten Küchentricks meiner Mutter und Irmgards Weihnachtsheft">
+    <div class="offer"><span class="price">14,90 €</span><span class="was">Buch + Weihnachtsheft · 97 Tricks · nur 5 € mehr als das Buch allein</span></div>
+    <a class="buy" data-buy="bundle" data-goatcounter-click="checkout-bundle-hero" href="#preise">Beide Hefte für 14,90 € holen</a>
+    <p class="pay">Sofort als PDF · kein Abo · 15 Tage Geld zurück<br>Bezahlen mit PayPal, Karte oder Lastschrift</p>
+    <p class="alt">Lieber einzeln? <a href="#hefte">Buch 9,90 € · Weihnachtsheft 7,90 €</a></p>
   </div>
 </header>
 
 <section class="band soft" id="hefte">
   <div class="wrap">
-    <h2>Meine Hefte</h2>
+    <h2>Alle Hefte, auch einzeln</h2>
     <div class="cards">
 
       <article class="card best">
@@ -101,8 +121,8 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
           <span class="tag">Am günstigsten · Das Paket</span>
           <h3>Buch + Weihnachtsheft zusammen</h3>
           <p style="margin:0">Alles, was ich aufgeschrieben habe: 97 Tricks und 44 Rezepte, mit beiden Spickzetteln.</p>
-          <div class="row"><span class="price">19,90 €</span><span class="was">einzeln 22,80 €</span></div>
-          <a class="buy" data-buy="bundle" href="#preise">Das Paket für 19,90 € holen</a>
+          <div class="row"><span class="price">14,90 €</span><span class="was">nur 5 € mehr als das Buch allein · eins für Sie, eins zum Verschenken</span></div>
+          <a class="buy" data-buy="bundle" data-goatcounter-click="checkout-bundle-topo" href="#preise">Das Paket für 14,90 € holen</a>
         </div>
       </article>
 
@@ -116,8 +136,8 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
             <li>31 Rezepte mit Fotos</li>
             <li>Spickzettel für den Kühlschrank</li>
           </ul>
-          <div class="row"><span class="price">14,90 €</span></div>
-          <a class="buy" data-buy="buch" href="#preise">Das Buch für 14,90 € holen</a>
+          <div class="row"><span class="price">9,90 €</span></div>
+          <a class="buy" data-buy="buch" data-goatcounter-click="checkout-buch" href="#preise">Das Buch für 9,90 € holen</a>
         </div>
       </article>
 
@@ -132,7 +152,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
             <li>Spickzettel für den Kühlschrank</li>
           </ul>
           <div class="row"><span class="price">7,90 €</span></div>
-          <a class="buy" data-buy="heft" href="#preise">Das Weihnachtsheft für 7,90 € holen</a>
+          <a class="buy" data-buy="heft" data-goatcounter-click="checkout-heft" href="#preise">Das Weihnachtsheft für 7,90 € holen</a>
         </div>
       </article>
 
@@ -153,6 +173,21 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
 
 <section class="band">
   <div class="wrap">
+    <h2>Post an Irmgard</h2>
+    <p style="margin-top:-4px">Das schreiben Zuschauerinnen unter die Videos. <span class="num" style="font-size:26px">38.000+</span> Aufrufe seit Anfang Dezember.</p>
+    <div class="post">
+      <figure class="note n1"><blockquote>„Ganz tolle Tricks ❤ Danke 😊“</blockquote><figcaption>Christine<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
+      <figure class="note n2"><blockquote>„Nur gut, dass mein Rezept von der Oma ist. […] Aber deine Variante mit Essig und Öl werde ich auch einmal ausprobieren. Danke 👍“</blockquote><figcaption>Bettina<br><span>unter dem Kartoffelsalat-Video</span></figcaption></figure>
+      <figure class="note n3"><blockquote>„Heisse auch Irmgard. Backe gern. Wohne Nähe des Gardasee. Danke Frohe Weihnachten“</blockquote><figcaption>Die andere Irmgard<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
+      <figure class="note n4"><blockquote>„Das Fett ist für den Glanz und das hab ich von meiner Omili und mache das schon 50 Jahre so“</blockquote><figcaption>Micky<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
+      <figure class="note n5"><blockquote>„Vielen Dank für die tollen Infos ❤ wünsche viel Gesundheit und frohe gesegnete Weihnachten 🎄“</blockquote><figcaption>Eine Zuschauerin<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
+    </div>
+    <p class="fine" style="margin-top:14px">Echte Kommentare von YouTube, Wortlaut unverändert, teils gekürzt […]. Zahlen aus YouTube, Stand 15.12.2026.</p>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
     <h2>So ist jeder Trick aufgebaut</h2>
     <p>Kein langes Gerede. Erst der Fehler, dann der Grund, dann was Sie stattdessen tun. Hier ein ganzer Trick aus dem Buch, zum Probelesen:</p>
     <div class="trick">
@@ -166,7 +201,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
   </div>
 </section>
 
-<section class="band soft">
+<section class="band">
   <div class="wrap">
     <h2>Ein Blick ins Buch</h2>
     <div class="pages">
@@ -177,7 +212,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
   </div>
 </section>
 
-<section class="band">
+<section class="band soft">
   <div class="wrap">
     <h2>Das steht im Buch</h2>
     <ul class="check">
@@ -201,23 +236,23 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
   </div>
 </section>
 
-<section class="band soft" id="preise">
+<section class="band" id="preise">
   <div class="wrap">
     <h2>Die Preise auf einen Blick</h2>
     <table>
       <tr><th>Was</th><th>Preis</th></tr>
       <tr><td>Küchen-Spickzettel</td><td>kostenlos</td></tr>
       <tr><td>Irmgards Weihnachtsheft</td><td>7,90 €</td></tr>
-      <tr><td>Die alten Küchentricks meiner Mutter</td><td>14,90 €</td></tr>
-      <tr><td><strong>Paket: Buch + Weihnachtsheft</strong></td><td><strong>19,90 €</strong></td></tr>
+      <tr><td>Die alten Küchentricks meiner Mutter</td><td>9,90 €</td></tr>
+      <tr><td><strong>Paket: Buch + Weihnachtsheft</strong></td><td><strong>14,90 €</strong></td></tr>
     </table>
     <p class="fine">Einmal bezahlen, kein Abo. Sie laden die PDFs sofort nach dem Kauf herunter.</p>
-    <a class="buy" data-buy="bundle" href="#preise" style="margin:20px 0 26px">Das Paket für 19,90 € holen</a>
+    <a class="buy" data-buy="bundle" data-goatcounter-click="checkout-bundle-meio" href="#preise" style="margin:20px 0 26px">Das Paket für 14,90 € holen</a>
     <div class="guar"><div class="seal">15 Tage<br>Geld<br>zurück</div><div>Wenn Ihnen ein Heft nicht gefällt, bekommen Sie innerhalb von 15 Tagen Ihr Geld zurück. Ohne Begründung.</div></div>
   </div>
 </section>
 
-<section class="band">
+<section class="band soft">
   <div class="wrap">
     <h2>Wer ist Irmgard?</h2>
     <p>Auf dem YouTube-Kanal „Irmgards Rezeptheft“ erzählt Irmgard von den alten Küchentricks, die heute kaum noch einer kennt. In den Heften stehen sie zum Nachlesen, mit dem Grund, warum jeder Trick funktioniert.</p>
@@ -225,16 +260,17 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
   </div>
 </section>
 
-<section class="band soft">
+<section class="band">
   <div class="wrap">
     <h2>Häufige Fragen</h2>
     <details><summary>Sind das gedruckte Bücher?</summary><p>Nein. Sie bekommen PDFs, sofort nach dem Kauf zum Herunterladen. Sie können sie zu Hause ausdrucken oder auf dem Handy, Tablet oder Computer lesen.</p></details>
     <details><summary>Kann ich das auf dem Handy lesen?</summary><p>Ja. Zu jedem Heft gibt es eine eigene Handy-Fassung mit großer Schrift. Sie müssen nichts vergrößern.</p></details>
     <details><summary>Stehen im Buch und im Weihnachtsheft dieselben Tricks?</summary><p>Nein. Das Buch ist für das ganze Jahr, das Weihnachtsheft nur für Advent und Fest. Die Tricks wiederholen sich nicht.</p></details>
     <details><summary>Was ist der Unterschied zum kostenlosen Spickzettel?</summary><p>Auf dem Spickzettel steht zu jedem Fehler ein Satz. Im Buch steht der ganze Trick mit Grund, dazu die Rezepte und die übrigen Tricks.</p></details>
-    <details><summary>Wie bezahle ich?</summary><p>Über die sichere Kasse unseres Zahlungsanbieters Hotmart. Dort sehen Sie alle Zahlungsarten, bevor Sie bezahlen.</p></details>
+    <details><summary>Stehen die Tricks nicht auch gratis in den Videos?</summary><p>Einige ja, und das bleibt so. Im Buch stehen alle 76 Tricks an einem Ort, jeder mit Grund und Lösung, dazu 31 Rezepte. So liegt alles ausgedruckt neben Ihnen in der Küche, und Sie müssen nichts im Video suchen.</p></details>
+    <details><summary>Wie bezahle ich?</summary><p>Über die sichere Kasse unseres Zahlungsanbieters Hotmart: mit PayPal, Karte oder Lastschrift. Beim Buch und beim Paket geht auch „in 30 Tagen bezahlen“.</p></details>
     <details><summary>Und wenn es mir nicht gefällt?</summary><p>Dann bekommen Sie innerhalb von 15 Tagen Ihr Geld zurück.</p></details>
-    <p style="margin-top:28px"><a class="buy" data-buy="bundle" href="#preise">Das Paket für 19,90 € holen</a></p>
+    <p style="margin-top:28px"><a class="buy" data-buy="bundle" data-goatcounter-click="checkout-bundle-faq" href="#preise">Das Paket für 14,90 € holen</a></p>
   </div>
 </section>
 
@@ -253,7 +289,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
     Der Verkauf und die Zahlungsabwicklung erfolgen über Hotmart.<br>
     Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
     <h4>Datenschutz</h4>
-    <p>Diese Seite setzt keine Cookies. Um zu sehen, wie viele Menschen die Seite besuchen, nutzen wir den Besucherzähler GoatCounter (goatcounter.com). Gezählt werden nur anonyme Seitenaufrufe: aufgerufene Seite, Herkunftsseite, Browser, Bildschirmgröße und Land. Es werden keine Cookies gesetzt, keine IP-Adressen gespeichert und keine Nutzerprofile erstellt. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Diese Seite setzt keine Cookies. Um zu sehen, wie viele Menschen die Seite besuchen, nutzen wir den Besucherzähler GoatCounter (goatcounter.com). Gezählt werden nur anonyme Seitenaufrufe (aufgerufene Seite, Herkunftsseite, Browser, Bildschirmgröße und Land) sowie anonyme Klicks auf die Kaufen-Knöpfe. Es werden keine Cookies gesetzt, keine IP-Adressen gespeichert und keine Nutzerprofile erstellt. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO).</p>
     <p>Die Bezahlung läuft über Hotmart; dort gilt die Datenschutzerklärung von Hotmart.</p>
   </div>
 </footer>
@@ -261,7 +297,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
 <script>
 {
   // Hotmart-Links hier eintragen. Solange ein Link leer ist, springt der Knopf zur Preisliste.
-  const CHECKOUT = { buch: "https://pay.hotmart.com/Y108848408F", heft: "https://pay.hotmart.com/Q108848354T", bundle: "https://pay.hotmart.com/V108848435P" };
+  const CHECKOUT = { buch: "https://pay.hotmart.com/Y108848408F?checkoutMode=10", heft: "https://pay.hotmart.com/Q108848354T?checkoutMode=10", bundle: "https://pay.hotmart.com/V108848435P?checkoutMode=10" };
   const FREE = "free/Irmgards_Kuechen_Spickzettel.pdf";
   for (const a of document.querySelectorAll("[data-buy]")) { const u = CHECKOUT[a.dataset.buy]; if (u) a.href = u; }
   if (FREE) for (const a of document.querySelectorAll("[data-free]")) a.href = FREE;

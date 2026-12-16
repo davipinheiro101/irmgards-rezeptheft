@@ -27,9 +27,24 @@ h3{font-size:23px;color:var(--green)}
 p{margin:0 0 1em}
 .top{background:var(--red);color:#fbf3e6;text-align:center;font-size:17px;padding:10px 16px}
 .hero{background:var(--red);color:#fbf3e6;padding-bottom:clamp(36px,6vw,64px)}
-.hero h1{color:#fff}
-.hero .sub{font-size:22px;color:#f1dfc4}
-.cover{border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);margin:22px 0 26px}
+.hero h1{color:#fff;font-size:clamp(30px,5vw,44px)}
+.hero .sub{font-size:20px;color:#f1dfc4}
+.cover{border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);margin:26px auto 0;max-width:min(420px,100%)}
+.brand{display:flex;align-items:center;gap:12px;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:#f1dfc4;padding-top:18px;margin-bottom:14px}
+.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--gold)}
+.video{background:rgba(255,255,255,.1);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;font-size:18px;margin:0 0 16px}
+.post{display:grid;gap:18px;margin-top:10px}
+@media(min-width:760px){.post{grid-template-columns:1fr 1fr}}
+.note{margin:0;position:relative;background:#fffdf6 repeating-linear-gradient(transparent 0 31px,#e9dfcb 31px 32px);border:1px solid var(--line);border-radius:4px;padding:26px 20px 16px;box-shadow:0 3px 10px rgba(60,40,20,.12)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(201,161,74,.45)}
+.note.n1{transform:rotate(-1.2deg)}.note.n2{transform:rotate(.8deg)}.note.n3{transform:rotate(-.6deg)}.note.n4{transform:rotate(1.1deg)}.note.n5{transform:rotate(-.9deg)}
+.note blockquote{margin:0;font-family:Lora,Georgia,serif;font-style:italic;font-size:20px;line-height:32px;color:var(--ink)}
+.note figcaption{margin-top:8px;font-weight:700;color:var(--green);font-size:17px;line-height:1.3}
+.note figcaption span{font-weight:400;color:var(--mute);font-size:15px}
+.proof{display:grid;gap:14px}
+.proof blockquote{margin:0;background:var(--bg);border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;font-size:19px}
+.proof cite{display:block;font-style:normal;font-size:15px;color:var(--mute);margin-top:4px}
+.num{font-family:Lora,serif;font-size:34px;font-weight:700;color:var(--red);line-height:1}
 .buy{display:block;text-align:center;background:var(--gold);color:#241a16;font-weight:700;font-size:23px;text-decoration:none;padding:20px 18px;border-radius:12px;box-shadow:0 4px 0 #9b7a2f;min-height:44px}
 .buy:hover{filter:brightness(1.05)}.buy:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .trust{text-align:center;font-size:17px;margin-top:12px;color:inherit;opacity:.9}
@@ -68,18 +83,33 @@ footer a{color:#f1dfc4}
 </head>
 <body>
 
-<div class="top">Irmgards Rezeptheft · Das Weihnachtsheft 2026</div>
-
 <header class="hero">
   <div class="wrap">
-    <h1>Damit dieses Jahr nichts schiefgeht: nicht der Stollen, nicht die Gans, nicht der Rotkohl.</h1>
-    <p class="sub">21 alte Küchentricks mit Rezepten, einem Adventsplan und einem Spickzettel für den Kühlschrank.</p>
-    <img class="cover" src="img/cover.jpg" alt="Titelbild: Irmgards Weihnachtsheft, 21 alte Tricks, damit an Weihnachten nichts misslingt">
+    <div class="brand"><img src="img/irmgard.jpg" alt="Irmgard, die Erzählfigur des Kanals">Irmgards Weihnachtsheft 2026</div>
+    <h1>Kein verschmierter Zuckerguss, kein trockener Stollen, keine zähe Gans</h1>
+    <p class="sub">21 alte Tricks für Plätzchen, Stollen, Gans und Rotkohl, jeder mit Grund und Lösung. Mit 13 Rezepten, Adventsplan und Spickzettel.</p>
+    <p class="video">🎄 Der <strong>Zuckerguss-Trick aus dem Video</strong> ist Trick 7 im Heft, mit Grundrezept.</p>
     <p style="text-align:center;margin-bottom:12px"><span class="price">7,90 €</span> &nbsp;einmalig, kein Abo</p>
-    <a class="buy" data-buy href="#kaufen">Jetzt für 7,90 € herunterladen</a>
-    <p class="trust">Sofort als PDF · zum Ausdrucken und fürs Handy · 15 Tage Geld zurück</p>
+    <a class="buy" data-buy data-goatcounter-click="wh-checkout-topo" href="#kaufen">Jetzt für 7,90 € herunterladen</a>
+    <p class="trust">Sofort als PDF, rechtzeitig vor Heiligabend · 15 Tage Geld zurück<br>Bezahlen mit PayPal, Karte oder Lastschrift</p>
+    <img class="cover" src="img/cover.jpg" alt="Titelbild: Irmgards Weihnachtsheft, 21 alte Tricks, damit an Weihnachten nichts misslingt">
   </div>
 </header>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>Post an Irmgard</h2>
+    <p style="margin-top:-4px">Das schreiben Zuschauerinnen unter die Videos. <span class="num" style="font-size:26px">33.000+</span> Aufrufe allein für den Zuckerguss-Trick.</p>
+    <div class="post">
+      <figure class="note n1"><blockquote>„Ganz tolle Tricks ❤ Danke 😊“</blockquote><figcaption>Christine<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
+      <figure class="note n2"><blockquote>„Nur gut, dass mein Rezept von der Oma ist. […] Aber deine Variante mit Essig und Öl werde ich auch einmal ausprobieren. Danke 👍“</blockquote><figcaption>Bettina<br><span>unter dem Kartoffelsalat-Video</span></figcaption></figure>
+      <figure class="note n3"><blockquote>„Heisse auch Irmgard. Backe gern. Wohne Nähe des Gardasee. Danke Frohe Weihnachten“</blockquote><figcaption>Die andere Irmgard<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
+      <figure class="note n4"><blockquote>„Das Fett ist für den Glanz und das hab ich von meiner Omili und mache das schon 50 Jahre so“</blockquote><figcaption>Micky<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
+      <figure class="note n5"><blockquote>„Vielen Dank für die tollen Infos ❤ wünsche viel Gesundheit und frohe gesegnete Weihnachten 🎄“</blockquote><figcaption>Eine Zuschauerin<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
+    </div>
+    <p class="fine" style="margin-top:14px">Echte Kommentare von YouTube, Wortlaut unverändert, teils gekürzt […]. Zahlen aus YouTube, Stand 15.12.2026.</p>
+  </div>
+</section>
 
 <section class="band">
   <div class="wrap">
@@ -166,7 +196,7 @@ footer a{color:#f1dfc4}
         <li>Adventsplan und Spickzettel</li>
         <li>PDF für Drucker und Handy</li>
       </ul>
-      <a class="buy" data-buy href="#kaufen">Jetzt für 7,90 € herunterladen</a>
+      <a class="buy" data-buy data-goatcounter-click="wh-checkout-meio" href="#kaufen">Jetzt für 7,90 € herunterladen</a>
       <div class="guar"><div class="seal">15 Tage<br>Geld<br>zurück</div><div>Wenn Ihnen das Heft nicht gefällt, bekommen Sie innerhalb von 15 Tagen Ihr Geld zurück. Ohne Begründung.</div></div>
     </div>
   </div>
@@ -179,9 +209,10 @@ footer a{color:#f1dfc4}
     <details><summary>Kann ich das auf dem Handy lesen?</summary><p>Ja. Es gibt eine eigene Handy-Fassung mit großer Schrift. Sie müssen nichts vergrößern.</p></details>
     <details><summary>Ich bin spät dran. Lohnt sich das noch?</summary><p>Ja. Im Adventsplan steht, was man auch kurz vor dem Fest noch schafft. Butterplätzchen sind zum Beispiel in einer Stunde gemacht.</p></details>
     <details><summary>Brauche ich besondere Geräte?</summary><p>Nein. Eine normale Küche reicht. Für die Gans empfehlen wir ein einfaches Fleischthermometer.</p></details>
-    <details><summary>Wie bezahle ich?</summary><p>Über die sichere Kasse unseres Zahlungsanbieters Hotmart. Dort sehen Sie alle Zahlungsarten, bevor Sie bezahlen.</p></details>
+    <details><summary>Steht das nicht auch gratis in den Videos?</summary><p>Einige Tricks ja, und das bleibt so. Im Heft stehen alle 21 an einem Ort, eine Seite pro Trick, dazu die Rezepte und der Adventsplan. So liegt alles ausgedruckt neben Ihnen in der Küche, und Sie müssen nichts im Video suchen.</p></details>
+    <details><summary>Wie bezahle ich?</summary><p>Über die sichere Kasse unseres Zahlungsanbieters Hotmart: mit PayPal, Karte oder Lastschrift.</p></details>
     <details><summary>Und wenn es mir nicht gefällt?</summary><p>Dann bekommen Sie innerhalb von 15 Tagen Ihr Geld zurück.</p></details>
-    <p style="margin-top:28px"><a class="buy" data-buy href="#kaufen">Jetzt für 7,90 € herunterladen</a></p>
+    <p style="margin-top:28px"><a class="buy" data-buy data-goatcounter-click="wh-checkout-fim" href="#kaufen">Jetzt für 7,90 € herunterladen</a></p>
   </div>
 </section>
 
@@ -200,7 +231,7 @@ footer a{color:#f1dfc4}
     Der Verkauf und die Zahlungsabwicklung erfolgen über Hotmart.<br>
     Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
     <h4>Datenschutz</h4>
-    <p>Diese Seite setzt keine Cookies. Um zu sehen, wie viele Menschen die Seite besuchen, nutzen wir den Besucherzähler GoatCounter (goatcounter.com). Gezählt werden nur anonyme Seitenaufrufe: aufgerufene Seite, Herkunftsseite, Browser, Bildschirmgröße und Land. Es werden keine Cookies gesetzt, keine IP-Adressen gespeichert und keine Nutzerprofile erstellt. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Diese Seite setzt keine Cookies. Um zu sehen, wie viele Menschen die Seite besuchen, nutzen wir den Besucherzähler GoatCounter (goatcounter.com). Gezählt werden nur anonyme Seitenaufrufe (aufgerufene Seite, Herkunftsseite, Browser, Bildschirmgröße und Land) sowie anonyme Klicks auf die Kaufen-Knöpfe. Es werden keine Cookies gesetzt, keine IP-Adressen gespeichert und keine Nutzerprofile erstellt. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO).</p>
     <p>Die Bezahlung läuft über Hotmart; dort gilt die Datenschutzerklärung von Hotmart.</p>
   </div>
 </footer>
@@ -208,7 +239,7 @@ footer a{color:#f1dfc4}
 <script>
 {
   // Hotmart-Checkout-Link hier eintragen. Solange er leer ist, springen die Knöpfe zum Preisblock.
-  const CHECKOUT = "https://pay.hotmart.com/Q108848354T";
+  const CHECKOUT = "https://pay.hotmart.com/Q108848354T?checkoutMode=10";
   if (CHECKOUT) for (const a of document.querySelectorAll("[data-buy]")) a.href = CHECKOUT;
 }
 </script>
