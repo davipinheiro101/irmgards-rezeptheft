@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Irmgards Rezeptheft – Die Hefte</title>
-<meta name="claude:search" content="Shop-Seite des Kochkanals Irmgards Rezeptheft: ein kostenloser Küchen-Spickzettel, das Weihnachtsheft, das Buch mit 76 alten Küchentricks und ein günstiges Paket aus beidem. Große Schrift, Fotos von Gerichten, Produktkarten mit Preisen, Probetrick, Blick ins Buch, Garantie und Fragen.">
-<meta name="description" content="Alte Küchentricks als PDF: 76 Tricks und 31 Rezepte im Buch, 21 Weihnachtstricks im Heft, beides zusammen im Paket. Dazu ein kostenloser Spickzettel.">
+<meta name="claude:search" content="Shop-Seite des Kochkanals Irmgards Rezeptheft: das Weihnachtsheft, das Buch mit 76 alten Küchentricks und ein günstiges Paket aus beidem. Große Schrift, Fotos von Gerichten, Produktkarten mit Preisen, Probetrick, Blick ins Buch, Garantie und Fragen.">
+<meta name="description" content="Alte Küchentricks als PDF: 76 Tricks und 31 Rezepte im Buch, 21 Weihnachtstricks im Heft, beides zusammen im Paket. Zu jedem Heft gratis dazu: der Spickzettel zum Aufhängen.">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE: warm, calm, plain German for readers 60+; no pressure tricks
@@ -93,6 +93,23 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
 .fine{font-size:16px;color:var(--mute)}
 @media(max-width:680px){.card.side{grid-template-columns:minmax(0,1fr)}.card.side>img{min-height:0;aspect-ratio:16/9}.pages{grid-template-columns:minmax(0,1fr)}.pages img{max-width:340px;margin:0 auto}}
 @media(prefers-reduced-motion:no-preference){.buy{transition:transform .15s}.buy:active{transform:translateY(3px)}}
+.gratis{text-align:center;font-size:18px;font-weight:600;margin:14px 0 0;color:#fff}
+.gift{display:inline-block;background:var(--gold);color:#241a16;font-size:15px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.bonus{background:#fffdf6;border:2px dashed var(--gold);border-radius:14px;padding:20px;margin:26px 0 0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
+.bonus img{border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.15);background:#fff}
+.bonus h3{margin:0 0 .3em}.bonus p{margin:0}
+.cta{margin:28px 0 0}
+.cta+.fine{text-align:center;margin:10px 0 0}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#241a16;color:#fff;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;box-shadow:0 -4px 16px rgba(0,0,0,.3);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.stick.on{transform:none;visibility:visible}
+.stick .t{flex:1;font-size:15px;line-height:1.25;color:#f1dfc4}
+.stick .t b{display:block;font-family:Lora,Georgia,serif;font-size:22px;color:#fff}
+.stick .buy{flex:none;font-size:19px;padding:13px 16px;box-shadow:none}
+@media(max-width:899px){footer{padding-bottom:110px}}
+@media(min-width:900px){.stick{display:none}}
+@media(max-width:680px){.bonus{grid-template-columns:84px minmax(0,1fr);padding:16px;gap:14px}.pages.two{grid-template-columns:repeat(2,minmax(0,1fr))}.pages.two img{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.stick{transition:none}}
+.pages.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -106,6 +123,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
     <img class="prod" src="img/bundle.jpg" alt="Die beiden Titelbilder: Die alten Küchentricks meiner Mutter und Irmgards Weihnachtsheft">
     <div class="offer"><span class="price">14,90 €</span><span class="was">Buch + Weihnachtsheft · 97 Tricks · nur 5 € mehr als das Buch allein</span></div>
     <a class="buy" data-buy="bundle" data-goatcounter-click="checkout-bundle-hero" href="#preise">Beide Hefte für 14,90 € holen</a>
+    <p class="gratis">🎁 Gratis dazu: beide Spickzettel zum Aufhängen</p>
     <p class="pay">Sofort als PDF · kein Abo · 15 Tage Geld zurück<br>Bezahlen mit PayPal, Karte oder Lastschrift</p>
     <p class="alt">Lieber einzeln? <a href="#hefte">Buch 9,90 € · Weihnachtsheft 7,90 €</a></p>
   </div>
@@ -121,7 +139,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
         <div class="in">
           <span class="tag">Am günstigsten · Das Paket</span>
           <h3>Buch + Weihnachtsheft zusammen</h3>
-          <p style="margin:0">Alles, was ich aufgeschrieben habe: 97 Tricks und 44 Rezepte, mit beiden Spickzetteln.</p>
+          <p style="margin:0">Alles, was ich aufgeschrieben habe: 97 Tricks und 44 Rezepte. 🎁 Gratis dazu: beide Spickzettel.</p>
           <div class="row"><span class="price">14,90 €</span><span class="was">nur 5 € mehr als das Buch allein · eins für Sie, eins zum Verschenken</span></div>
           <a class="buy" data-buy="bundle" data-goatcounter-click="checkout-bundle-topo" href="#preise">Das Paket für 14,90 € holen</a>
         </div>
@@ -135,7 +153,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
           <ul>
             <li>76 Tricks in 12 Kapiteln</li>
             <li>31 Rezepte mit Fotos</li>
-            <li>Spickzettel für den Kühlschrank</li>
+            <li>🎁 Gratis dazu: Spickzettel für den Kühlschrank</li>
           </ul>
           <div class="row"><span class="price">9,90 €</span></div>
           <a class="buy" data-buy="buch" data-goatcounter-click="checkout-buch" href="#preise">Das Buch für 9,90 € holen</a>
@@ -150,24 +168,19 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
           <ul>
             <li>21 Tricks für Plätzchen, Stollen, Gans und Rotkohl</li>
             <li>13 Rezepte und ein Adventsplan</li>
-            <li>Spickzettel für den Kühlschrank</li>
+            <li>🎁 Gratis dazu: Spickzettel für den Kühlschrank</li>
           </ul>
           <div class="row"><span class="price">7,90 €</span></div>
           <a class="buy" data-buy="heft" data-goatcounter-click="checkout-heft" href="#preise">Das Weihnachtsheft für 7,90 € holen</a>
         </div>
       </article>
 
-      <article class="card side">
-        <img src="img/ksp_p1.jpg" alt="Der Küchen-Spickzettel mit 23 Fehlern und ihren Lösungen" loading="lazy" style="object-position:50% 0">
-        <div class="in">
-          <span class="tag g">Kostenlos</span>
-          <h3>Der Küchen-Spickzettel</h3>
-          <p style="margin:0">23 Fehler, die fast alle machen, und der alte Trick dagegen. Eine Seite zum Ausdrucken.</p>
-          <div class="row"><span class="price">0 €</span></div>
-          <a class="buy ghost" data-free href="free/Irmgards_Kuechen_Spickzettel.pdf" download>Spickzettel kostenlos holen</a>
-        </div>
-      </article>
-
+    </div>
+    <div class="bonus">
+      <img src="img/ksp_p1.jpg" alt="Der Küchen-Spickzettel mit 23 Fehlern und ihren Lösungen" loading="lazy">
+      <div><span class="gift">🎁 Gratis zu jedem Heft</span>
+        <h3>Der Spickzettel für den Kühlschrank</h3>
+        <p>Die häufigsten Fehler und der alte Trick dagegen, auf einer Seite zum Ausdrucken und Aufhängen. Beim Buch sind es 23 Fehler, beim Weihnachtsheft 21. Im Paket bekommen Sie beide, ohne Aufpreis.</p></div>
     </div>
   </div>
 </section>
@@ -184,6 +197,8 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
       <figure class="note n5"><blockquote>„Vielen Dank für die tollen Infos ❤ wünsche viel Gesundheit und frohe gesegnete Weihnachten 🎄“</blockquote><figcaption>Eine Zuschauerin<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
     </div>
     <p class="fine" style="margin-top:14px">Echte Kommentare von YouTube, Wortlaut unverändert, teils gekürzt […]. Zahlen aus YouTube, Stand 16.12.2026.</p>
+    <a class="buy cta" data-buy="bundle" data-goatcounter-click="checkout-bundle-post" href="#preise">Das Paket für 14,90 € holen</a>
+    <p class="fine">Buch + Weihnachtsheft, beide Spickzettel gratis dazu</p>
   </div>
 </section>
 
@@ -199,16 +214,17 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
       <p><b>Der alte Trick:</b> Meine Mutter hat immer ein altes Brötchen in Wasser oder Milch eingeweicht, gut ausgedrückt und unter das Hackfleisch gemischt. Die Masse nur so lange kneten, bis sie zusammenhält, und in der Pfanne in Ruhe lassen. Hackfleisch immer ganz durchgaren.</p>
     </div>
     <p>Im Buch steht dazu das ganze Frikadellen-Rezept.</p>
+    <a class="buy cta" data-buy="bundle" data-goatcounter-click="checkout-bundle-trick" href="#preise">Das Paket für 14,90 € holen</a>
+    <p class="fine">Buch + Weihnachtsheft, beide Spickzettel gratis dazu</p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <h2>Ein Blick ins Buch</h2>
-    <div class="pages">
+    <div class="pages two">
       <div><img src="img/buch_p3.jpg" alt="Buchseite: Inhalt mit allen 12 Kapiteln" loading="lazy"><p>Der Inhalt</p></div>
       <div><img src="img/buch_p8.jpg" alt="Buchseite: Trick 6, Kartoffelpuffer" loading="lazy"><p>Trick 6: Kartoffelpuffer</p></div>
-      <div><img src="img/ksp_p1.jpg" alt="Der Küchen-Spickzettel" loading="lazy"><p>Der Spickzettel</p></div>
     </div>
   </div>
 </section>
@@ -231,7 +247,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
       <tr><th>Datei</th><th>Umfang</th></tr>
       <tr><td>Das Buch zum Ausdrucken (A4)</td><td>76 Seiten</td></tr>
       <tr><td>Das Buch fürs Handy, mit großer Schrift</td><td>183 Seiten</td></tr>
-      <tr><td>Der Küchen-Spickzettel</td><td>1 Seite</td></tr>
+      <tr><td>🎁 Der Küchen-Spickzettel, gratis dazu</td><td>1 Seite</td></tr>
     </table>
     <p class="fine">Im Paket kommen dazu das Weihnachtsheft (A4, 34 Seiten), seine Handy-Fassung und sein Spickzettel.</p>
   </div>
@@ -242,10 +258,10 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
     <h2>Die Preise auf einen Blick</h2>
     <table>
       <tr><th>Was</th><th>Preis</th></tr>
-      <tr><td>Küchen-Spickzettel</td><td>kostenlos</td></tr>
       <tr><td>Irmgards Weihnachtsheft</td><td>7,90 €</td></tr>
       <tr><td>Die alten Küchentricks meiner Mutter</td><td>9,90 €</td></tr>
       <tr><td><strong>Paket: Buch + Weihnachtsheft</strong></td><td><strong>14,90 €</strong></td></tr>
+      <tr><td>🎁 Spickzettel zum Aufhängen</td><td>bei jedem Heft gratis dabei</td></tr>
     </table>
     <p class="fine">Einmal bezahlen, kein Abo. Sie laden die PDFs sofort nach dem Kauf herunter.</p>
     <a class="buy" data-buy="bundle" data-goatcounter-click="checkout-bundle-meio" href="#preise" style="margin:20px 0 26px">Das Paket für 14,90 € holen</a>
@@ -267,7 +283,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
     <details><summary>Sind das gedruckte Bücher?</summary><p>Nein. Sie bekommen PDFs, sofort nach dem Kauf zum Herunterladen. Sie können sie zu Hause ausdrucken oder auf dem Handy, Tablet oder Computer lesen.</p></details>
     <details><summary>Kann ich das auf dem Handy lesen?</summary><p>Ja. Zu jedem Heft gibt es eine eigene Handy-Fassung mit großer Schrift. Sie müssen nichts vergrößern.</p></details>
     <details><summary>Stehen im Buch und im Weihnachtsheft dieselben Tricks?</summary><p>Nein. Das Buch ist für das ganze Jahr, das Weihnachtsheft nur für Advent und Fest. Die Tricks wiederholen sich nicht.</p></details>
-    <details><summary>Was ist der Unterschied zum kostenlosen Spickzettel?</summary><p>Auf dem Spickzettel steht zu jedem Fehler ein Satz. Im Buch steht der ganze Trick mit Grund, dazu die Rezepte und die übrigen Tricks.</p></details>
+    <details><summary>Was ist der Spickzettel?</summary><p>Eine Seite zum Ausdrucken und Aufhängen. Zu jedem Fehler steht ein Satz mit der Lösung. Er liegt jedem Heft gratis bei, als eigene Datei. Im Buch steht dann der ganze Trick mit Grund, dazu die Rezepte.</p></details>
     <details><summary>Stehen die Tricks nicht auch gratis in den Videos?</summary><p>Einige ja, und das bleibt so. Im Buch stehen alle 76 Tricks an einem Ort, jeder mit Grund und Lösung, dazu 31 Rezepte. So liegt alles ausgedruckt neben Ihnen in der Küche, und Sie müssen nichts im Video suchen.</p></details>
     <details><summary>Wie bezahle ich?</summary><p>Über die sichere Kasse unseres Zahlungsanbieters Hotmart: mit PayPal, Karte oder Lastschrift. Beim Buch und beim Paket geht auch „in 30 Tagen bezahlen“.</p></details>
     <details><summary>Und wenn es mir nicht gefällt?</summary><p>Dann bekommen Sie innerhalb von 15 Tagen Ihr Geld zurück.</p></details>
@@ -290,11 +306,15 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
     Der Verkauf und die Zahlungsabwicklung erfolgen über Hotmart.<br>
     Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
     <h4>Datenschutz</h4>
-    <p>Diese Seite setzt keine Cookies. Um zu sehen, wie viele Menschen die Seite besuchen, nutzen wir den Besucherzähler GoatCounter (goatcounter.com). Gezählt werden nur anonyme Seitenaufrufe (aufgerufene Seite, Herkunftsseite, Browser, Bildschirmgröße und Land) sowie anonyme Klicks auf die Kaufen-Knöpfe. Es werden keine Cookies gesetzt, keine IP-Adressen gespeichert und keine Nutzerprofile erstellt. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Diese Seite setzt keine Cookies. Um zu sehen, wie viele Menschen die Seite besuchen, nutzen wir den Besucherzähler GoatCounter (goatcounter.com). Gezählt werden nur anonyme Seitenaufrufe (aufgerufene Seite, Herkunftsseite, Browser, Bildschirmgröße und Land) sowie anonym, wie weit die Seite gelesen wird, und Klicks auf die Kaufen-Knöpfe. Es werden keine Cookies gesetzt, keine IP-Adressen gespeichert und keine Nutzerprofile erstellt. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO).</p>
     <p>Die Bezahlung läuft über Hotmart; dort gilt die Datenschutzerklärung von Hotmart.</p>
   </div>
 </footer>
 
+<div class="stick" aria-label="Kaufen">
+  <div class="t"><b>14,90 €</b>Buch + Weihnachtsheft, Spickzettel gratis</div>
+  <a class="buy sb" data-buy="bundle" data-goatcounter-click="checkout-bundle-leiste" href="#preise">Paket holen</a>
+</div>
 <script>
 {
   // Hotmart-Links hier eintragen. Solange ein Link leer ist, springt der Knopf zur Preisliste.
@@ -313,6 +333,30 @@ bratkartoffeln:["Bratkartoffel",4],rosenkohl:["Rosenkohl",9],gruenkohl:["Grünko
 schweinebraten:["Krusten",32],rouladen:["Rouladen",31],schnitzel:["Schnitzel",29],kartoffeln:["Kartoffel",2]};
 var v=(new URLSearchParams(location.search).get("v")||"").toLowerCase(),e=m[v],el=document.getElementById("videoline");
 if(e&&el){el.innerHTML="📖 Der <strong>"+e[0]+"-Trick aus dem Video</strong> ist Trick "+e[1]+" im Buch, mit Rezept.";el.hidden=false;}})();
+</script>
+<script>
+/* Kaufleiste unten: sichtbar, sobald kein Kaufen-Knopf im Bild ist. Dazu anonyme Lesetiefe (25/50/75/100 %). */
+(function(){
+  var bar=document.querySelector(".stick"); if(!bar) return;
+  var seen=new Set(), started=false;
+  function upd(){ bar.classList.toggle("on", started && seen.size===0); }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); upd(); });
+    document.querySelectorAll("a.buy:not(.sb)").forEach(function(a){ io.observe(a); });
+  }
+  var marks=[25,50,75,100], sent={}, wait=[];
+  function count(n){ var f=function(){ try{ window.goatcounter.count({path:"scroll-"+n, title:"Lesetiefe "+n+" %", event:true}); }catch(e){} };
+    if(window.goatcounter&&window.goatcounter.count) f(); else wait.push(f); }
+  var iv=setInterval(function(){ if(window.goatcounter&&window.goatcounter.count){ clearInterval(iv); wait.splice(0).forEach(function(f){f();}); } },500);
+  setTimeout(function(){ clearInterval(iv); },20000);
+  function onScroll(){
+    if(window.scrollY>200){ started=true; }
+    var d=document.documentElement, p=(window.scrollY+window.innerHeight)/d.scrollHeight*100;
+    marks.forEach(function(m){ if(p>=m&&!sent[m]&&window.scrollY>50){ sent[m]=1; count(m); } });
+    upd();
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+})();
 </script>
 </body>
 </html>
