@@ -34,12 +34,16 @@ p{margin:0 0 1em}
 .hero .offer .was{color:#cfdccb;white-space:normal;font-size:17px}
 .hero .offer .price{font-size:36px}
 @media(max-width:680px){.hero .prod{max-width:300px;margin:14px auto}}
-.covers{display:flex;justify-content:center;align-items:center;gap:16px;margin:16px 0 14px}
-.covers img{width:42%;max-width:230px;height:auto;border-radius:5px;box-shadow:0 14px 28px rgba(0,0,0,.45);outline:1px solid rgba(255,255,255,.28)}
+.covers{display:flex;justify-content:center;align-items:flex-start;gap:14px;margin:16px 0 12px}
+.covers figure{margin:0;width:44%;max-width:250px;text-align:center}
+.covers img{width:100%;height:auto;border-radius:5px;box-shadow:0 14px 28px rgba(0,0,0,.45);outline:1px solid rgba(255,255,255,.28)}
+.covers figure:first-child img{transform:rotate(-2deg)}.covers figure:last-child img{transform:rotate(2deg)}
+.covers figcaption{font-family:Lora,Georgia,serif;font-weight:700;font-size:21px;line-height:1.2;color:#fff;margin-top:12px}
+.covers figcaption span{display:block;font:400 16px/1.3 "Source Sans 3",system-ui,sans-serif;color:#e8efe4;margin-top:2px}
 .card .was{white-space:normal}
-.covers img:first-child{transform:rotate(-3deg)}.covers img:last-child{transform:rotate(3deg)}
-.covers.incard{background:var(--soft);margin:0;padding:26px 16px 22px}
+.covers.incard{background:var(--soft);margin:0;padding:24px 14px 18px}
 .covers.incard img{box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.covers.incard figcaption{color:var(--green);font-size:18px}.covers.incard figcaption span{color:var(--mute)}
 .pay{text-align:center;font-size:16px;margin:12px 0 0;color:#e8efe4}
 .alt{text-align:center;font-size:17px;margin:10px 0 0}.alt a{color:#fff}
 .post{display:grid;gap:18px;margin-top:10px}
@@ -126,8 +130,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
     <h1>Nie wieder matschige Kartoffeln, trockener Braten oder Soße mit Klümpchen</h1>
     <p class="sub">Bei jedem alten Trick steht der Fehler, der Grund und was Sie stattdessen tun. Als PDF, in großer Schrift.</p>
     <p id="videoline" hidden style="background:rgba(255,255,255,.1);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;font-size:18px;margin:14px 0 0;color:#fff"></p>
-    <div class="covers"><img src="img/titel_buch.jpg" alt="Titelbild: Die alten Küchentricks meiner Mutter" width="640" height="906"><img src="img/titel_heft.jpg" alt="Titelbild: Irmgards Weihnachtsheft" width="640" height="906"></div>
-    <div class="offer"><span class="price">14,90 €</span><span class="was">für beide Hefte</span></div>
+    <div class="covers"><figure><img src="img/titel_buch.jpg" alt="Titelbild: Die alten Küchentricks meiner Mutter" width="640" height="906"><figcaption>Das Buch<span>76 Tricks · 31 Rezepte</span></figcaption></figure><figure><img src="img/titel_heft.jpg" alt="Titelbild: Irmgards Weihnachtsheft" width="640" height="906"><figcaption>Weihnachtsheft<span>21 Tricks · 13 Rezepte</span></figcaption></figure></div>
     <a class="buy" data-buy="bundle" data-goatcounter-click="checkout-bundle-hero" href="#preise">Beide Hefte für 14,90 € holen</a>
     <p class="gratis">🎁 Gratis dazu: beide Spickzettel zum Aufhängen</p>
     <p class="pay">97 Tricks · nur 5 € mehr als das Buch allein</p>
@@ -142,7 +145,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
     <div class="cards">
 
       <article class="card best">
-        <div class="covers incard"><img src="img/titel_buch.jpg" alt="Titelbild: Die alten Küchentricks meiner Mutter" width="640" height="906"><img src="img/titel_heft.jpg" alt="Titelbild: Irmgards Weihnachtsheft" width="640" height="906"></div>
+        <div class="covers incard"><figure><img src="img/titel_buch.jpg" alt="Titelbild: Die alten Küchentricks meiner Mutter" width="640" height="906"><figcaption>Das Buch<span>76 Tricks · 31 Rezepte</span></figcaption></figure><figure><img src="img/titel_heft.jpg" alt="Titelbild: Irmgards Weihnachtsheft" width="640" height="906"><figcaption>Weihnachtsheft<span>21 Tricks · 13 Rezepte</span></figcaption></figure></div>
         <div class="in">
           <span class="tag">Am günstigsten · Das Paket</span>
           <h3>Buch + Weihnachtsheft zusammen</h3>
