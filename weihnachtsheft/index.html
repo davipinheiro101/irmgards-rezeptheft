@@ -88,7 +88,7 @@ footer a{color:#f1dfc4}
     <div class="brand"><img src="img/irmgard.jpg" alt="Irmgard, die Erzählfigur des Kanals">Irmgards Weihnachtsheft 2026</div>
     <h1>Kein verschmierter Zuckerguss, kein trockener Stollen, keine zähe Gans</h1>
     <p class="sub">21 alte Tricks für Plätzchen, Stollen, Gans und Rotkohl, jeder mit Grund und Lösung. Mit 13 Rezepten, Adventsplan und Spickzettel.</p>
-    <p class="video">🎄 Der <strong>Zuckerguss-Trick aus dem Video</strong> ist Trick 7 im Heft, mit Grundrezept.</p>
+    <p class="video" id="videoline">🎄 Der <strong>Zuckerguss-Trick aus dem Video</strong> ist Trick 7 im Heft, mit Grundrezept.</p>
     <p style="text-align:center;margin-bottom:12px"><span class="price">7,90 €</span> &nbsp;einmalig, kein Abo</p>
     <a class="buy" data-buy data-goatcounter-click="wh-checkout-topo" href="#kaufen">Jetzt für 7,90 € herunterladen</a>
     <p class="trust">Sofort als PDF, rechtzeitig vor Heiligabend · 15 Tage Geld zurück<br>Bezahlen mit PayPal, Karte oder Lastschrift</p>
@@ -99,7 +99,7 @@ footer a{color:#f1dfc4}
 <section class="band soft">
   <div class="wrap">
     <h2>Post an Irmgard</h2>
-    <p style="margin-top:-4px">Das schreiben Zuschauerinnen unter die Videos. <span class="num" style="font-size:26px">33.000+</span> Aufrufe allein für den Zuckerguss-Trick.</p>
+    <p style="margin-top:-4px">Das schreiben Zuschauerinnen unter die Videos. <span class="num" style="font-size:26px">120.000+</span> Aufrufe allein für den Zuckerguss- und den Kartoffelsalat-Trick.</p>
     <div class="post">
       <figure class="note n1"><blockquote>„Ganz tolle Tricks ❤ Danke 😊“</blockquote><figcaption>Christine<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
       <figure class="note n2"><blockquote>„Nur gut, dass mein Rezept von der Oma ist. […] Aber deine Variante mit Essig und Öl werde ich auch einmal ausprobieren. Danke 👍“</blockquote><figcaption>Bettina<br><span>unter dem Kartoffelsalat-Video</span></figcaption></figure>
@@ -107,7 +107,7 @@ footer a{color:#f1dfc4}
       <figure class="note n4"><blockquote>„Das Fett ist für den Glanz und das hab ich von meiner Omili und mache das schon 50 Jahre so“</blockquote><figcaption>Micky<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
       <figure class="note n5"><blockquote>„Vielen Dank für die tollen Infos ❤ wünsche viel Gesundheit und frohe gesegnete Weihnachten 🎄“</blockquote><figcaption>Eine Zuschauerin<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
     </div>
-    <p class="fine" style="margin-top:14px">Echte Kommentare von YouTube, Wortlaut unverändert, teils gekürzt […]. Zahlen aus YouTube, Stand 15.12.2026.</p>
+    <p class="fine" style="margin-top:14px">Echte Kommentare von YouTube, Wortlaut unverändert, teils gekürzt […]. Zahlen aus YouTube, Stand 16.12.2026.</p>
   </div>
 </section>
 
@@ -245,5 +245,14 @@ footer a{color:#f1dfc4}
 </script>
 <script data-goatcounter="https://irmgard.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Zeile oben passend zum Video (?v=...) */
+(function(){var m={
+zuckerguss:["Zuckerguss",7],vanillekipferl:["Vanillekipferl",2],spritzgebaeck:["Spritzgebäck",3],zimtsterne:["Zimtsterne",4],
+lebkuchen:["Lebkuchen",6],stollen:["Stollen",10],gans:["Gans",12],sosse:["Bratensoßen",14],rotkohl:["Rotkohl",15],
+kartoffelsalat:["Kartoffelsalat",18],bratapfel:["Bratapfel",19]};
+var v=(new URLSearchParams(location.search).get("v")||"").toLowerCase(),e=m[v],el=document.getElementById("videoline");
+if(e&&el){el.innerHTML="🎄 Der <strong>"+e[0]+"-Trick aus dem Video</strong> ist Trick "+e[1]+" im Heft, mit Rezept.";}})();
+</script>
 </body>
 </html>

@@ -102,6 +102,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
     <div class="brand"><img src="img/irmgard.jpg" alt="Irmgard, die Erzählfigur des Kanals">Irmgards Rezeptheft · die Hefte zum Kanal</div>
     <h1>Nie wieder matschige Kartoffeln, trockener Braten oder Soße mit Klümpchen</h1>
     <p class="sub">Bei jedem alten Trick steht der Fehler, der Grund und was Sie stattdessen tun. Als PDF, in großer Schrift.</p>
+    <p id="videoline" hidden style="background:rgba(255,255,255,.1);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;font-size:18px;margin:14px 0 0;color:#fff"></p>
     <img class="prod" src="img/bundle.jpg" alt="Die beiden Titelbilder: Die alten Küchentricks meiner Mutter und Irmgards Weihnachtsheft">
     <div class="offer"><span class="price">14,90 €</span><span class="was">Buch + Weihnachtsheft · 97 Tricks · nur 5 € mehr als das Buch allein</span></div>
     <a class="buy" data-buy="bundle" data-goatcounter-click="checkout-bundle-hero" href="#preise">Beide Hefte für 14,90 € holen</a>
@@ -174,7 +175,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
 <section class="band">
   <div class="wrap">
     <h2>Post an Irmgard</h2>
-    <p style="margin-top:-4px">Das schreiben Zuschauerinnen unter die Videos. <span class="num" style="font-size:26px">38.000+</span> Aufrufe seit Anfang Dezember.</p>
+    <p style="margin-top:-4px">Das schreiben Zuschauerinnen unter die Videos. <span class="num" style="font-size:26px">130.000+</span> Aufrufe in den letzten vier Wochen.</p>
     <div class="post">
       <figure class="note n1"><blockquote>„Ganz tolle Tricks ❤ Danke 😊“</blockquote><figcaption>Christine<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
       <figure class="note n2"><blockquote>„Nur gut, dass mein Rezept von der Oma ist. […] Aber deine Variante mit Essig und Öl werde ich auch einmal ausprobieren. Danke 👍“</blockquote><figcaption>Bettina<br><span>unter dem Kartoffelsalat-Video</span></figcaption></figure>
@@ -182,7 +183,7 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
       <figure class="note n4"><blockquote>„Das Fett ist für den Glanz und das hab ich von meiner Omili und mache das schon 50 Jahre so“</blockquote><figcaption>Micky<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
       <figure class="note n5"><blockquote>„Vielen Dank für die tollen Infos ❤ wünsche viel Gesundheit und frohe gesegnete Weihnachten 🎄“</blockquote><figcaption>Eine Zuschauerin<br><span>unter dem Zuckerguss-Video</span></figcaption></figure>
     </div>
-    <p class="fine" style="margin-top:14px">Echte Kommentare von YouTube, Wortlaut unverändert, teils gekürzt […]. Zahlen aus YouTube, Stand 15.12.2026.</p>
+    <p class="fine" style="margin-top:14px">Echte Kommentare von YouTube, Wortlaut unverändert, teils gekürzt […]. Zahlen aus YouTube, Stand 16.12.2026.</p>
   </div>
 </section>
 
@@ -305,5 +306,13 @@ footer h4{color:#fff;margin:1.2em 0 .3em;font-size:17px}
 </script>
 <script data-goatcounter="https://irmgard.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Zeile oben passend zum Video (?v=...) */
+(function(){var m={
+bratkartoffeln:["Bratkartoffel",4],rosenkohl:["Rosenkohl",9],gruenkohl:["Grünkohl",10],frikadellen:["Frikadellen",30],
+schweinebraten:["Krusten",32],kartoffeln:["Kartoffel",2]};
+var v=(new URLSearchParams(location.search).get("v")||"").toLowerCase(),e=m[v],el=document.getElementById("videoline");
+if(e&&el){el.innerHTML="📖 Der <strong>"+e[0]+"-Trick aus dem Video</strong> ist Trick "+e[1]+" im Buch, mit Rezept.";el.hidden=false;}})();
+</script>
 </body>
 </html>
