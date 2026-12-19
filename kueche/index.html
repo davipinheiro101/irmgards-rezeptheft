@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irmgards Küche</title>
+<meta name="robots" content="noindex">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+/* Layout idea: one phone-wide column that behaves like a school exercise book —
+   blue cover on the start screen, squared paper with a red margin line inside. */
+:root{
+  color-scheme: light;
+  --heft:#1b3358;        /* cover blue of a German Schulheft */
+  --heft-tief:#12233f;
+  --papier:#eef2f6;      /* desk / page background, cool grey-blue */
+  --blatt:#ffffff;       /* the sheet itself */
+  --tinte:#14213a;       /* body ink */
+  --tinte-leise:#4a5873;
+  --koenigsblau:#2443a8; /* fountain-pen blue: links, handwriting, primary action */
+  --rand:#c4303b;        /* the red margin line */
+  --karo:#d5deea;        /* squared-paper lines */
+  --gut:#1f7a4d;
+  --font-display:"Lora", Georgia, serif;
+  --font-body:"Source Sans 3", Verdana, "Segoe UI", sans-serif;
+  --font-hand:"Lora", Georgia, serif;
+  --gr:19px;             /* base size, changed by the Schrift buttons */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{font-size:var(--gr)}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:var(--font-body);line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--rand);outline-offset:3px;border-radius:6px}
+
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--papier)}
+.kopf{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;background:var(--heft);color:#fff;position:sticky;top:0;z-index:5}
+.kopf h1{font-size:1.2rem;flex:1;min-width:0}
+.kopf.unter{flex-wrap:wrap;row-gap:.5rem}
+.kopf.unter h1{order:3;flex-basis:100%}
+.kopf.unter .schrift{margin-left:auto}
+.kopf .zurueck{background:transparent;border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:10px;padding:.35rem .7rem;font-weight:700;cursor:pointer}
+.schrift{display:flex;gap:.3rem}
+.schrift button{background:transparent;border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:10px;min-width:2.5rem;height:2.5rem;font-weight:700;cursor:pointer;line-height:1}
+.schrift button[aria-pressed="true"]{background:#fff;color:var(--heft)}
+.vorschau{background:#fff6d6;color:#4d3d00;font-size:.8rem;padding:.35rem 1rem;text-align:center;border-bottom:1px solid #e6d58f}
+main{flex:1;padding:1rem;display:flex;flex-direction:column;gap:1rem}
+
+/* Start: the cover */
+.deckel{background:var(--heft);color:#fff;border-radius:6px 16px 16px 6px;padding:1.4rem 1.2rem 1.4rem 1.6rem;position:relative;box-shadow:0 10px 24px rgba(18,35,63,.28)}
+.deckel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.7rem;background:var(--heft-tief);border-radius:6px 0 0 6px}
+.etikett{background:var(--blatt);color:var(--tinte);border-radius:4px;padding:.9rem 1rem .8rem;border:2px solid var(--koenigsblau);outline:1px solid var(--koenigsblau);outline-offset:-6px}
+.etikett .zeile{display:flex;gap:.5rem;align-items:baseline;border-bottom:1px solid var(--karo);padding:.25rem 0;font-size:.85rem;color:var(--tinte-leise)}
+.etikett .zeile b{font-family:var(--font-hand);font-weight:400;color:var(--koenigsblau);font-size:1.35rem;line-height:1.1}
+.gruss{font-family:var(--font-hand);font-size:1.25rem;margin-top:1rem;line-height:1.3}
+
+.bereiche{display:flex;flex-direction:column;gap:.8rem}
+.bereich{display:flex;gap:.9rem;align-items:center;width:100%;text-align:left;background:var(--blatt);border:2px solid var(--heft);border-radius:14px;padding:1rem;cursor:pointer;box-shadow:0 3px 0 var(--heft)}
+.bereich:active{transform:translateY(2px);box-shadow:0 1px 0 var(--heft)}
+.bereich .nr{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:#fff;background:var(--heft);width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;flex:none}
+.bereich h2{font-size:1.25rem}
+.bereich p{color:var(--tinte-leise);font-size:.9rem}
+.bereich.bald{border-style:dashed;box-shadow:none}
+.bereich.bald .nr{background:var(--tinte-leise)}
+.marke{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:.1rem .55rem;background:var(--karo);color:var(--tinte);vertical-align:middle;margin-left:.3rem}
+.marke.eigen{background:#dfe6fb;color:var(--koenigsblau)}
+
+/* Squared sheet */
+.blatt{background-color:var(--blatt);
+  background-image:linear-gradient(var(--karo) 1px,transparent 1px),linear-gradient(90deg,var(--karo) 1px,transparent 1px);
+  background-size:1.5rem 1.5rem;border-radius:10px;border:1px solid var(--karo);position:relative;padding:1.2rem 1rem 1.2rem 2.4rem;display:flex;flex-direction:column;gap:1rem}
+.blatt::before{content:"";position:absolute;left:1.6rem;top:0;bottom:0;width:2px;background:var(--rand);opacity:.75}
+.blatt > *{background:rgba(255,255,255,.86)}
+.blatt h2{font-size:1.6rem}
+.herkunft{color:var(--tinte-leise);font-size:.9rem}
+.trick{font-family:var(--font-hand);color:var(--koenigsblau);font-size:1.3rem;line-height:1.3;padding:.2rem 0}
+.trick small{display:block;font-family:var(--font-body);font-size:.75rem;color:var(--tinte-leise);letter-spacing:.03em;text-transform:uppercase}
+
+.liste{display:flex;flex-direction:column;gap:.6rem;list-style:none;margin:0;padding:0}
+.karte{display:flex;justify-content:space-between;gap:.8rem;align-items:center;width:100%;text-align:left;background:var(--blatt);border:1px solid var(--karo);border-left:5px solid var(--rand);border-radius:10px;padding:.85rem 1rem;cursor:pointer}
+.karte h3{font-size:1.15rem}
+.karte p{font-size:.85rem;color:var(--tinte-leise)}
+.karte .pfeil{font-size:1.4rem;color:var(--koenigsblau);flex:none}
+
+.knopf{display:inline-flex;justify-content:center;align-items:center;gap:.5rem;min-height:3.2rem;padding:.6rem 1.1rem;border-radius:12px;border:2px solid var(--koenigsblau);background:var(--koenigsblau);color:#fff;font-weight:700;cursor:pointer;text-align:center}
+.knopf.zweit{background:var(--blatt);color:var(--koenigsblau)}
+.knopf.klein{min-height:2.6rem;padding:.3rem .8rem}
+.knopf.weg{border-color:var(--rand);color:var(--rand);background:var(--blatt)}
+.knopf:disabled{opacity:.45;cursor:not-allowed}
+.reihe{display:flex;gap:.6rem;flex-wrap:wrap}
+.reihe > .knopf{flex:1 1 9rem}
+
+.menge{display:flex;align-items:center;gap:.6rem}
+.menge .zahl{font-family:var(--font-display);font-size:1.3rem;font-weight:700;min-width:2.2rem;text-align:center;flex:0 1 auto;white-space:nowrap}
+.menge button{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;border:2px solid var(--koenigsblau);background:var(--blatt);color:var(--koenigsblau);font-size:1.7rem;font-weight:700;cursor:pointer;line-height:1}
+.hinweis{font-size:.85rem;color:var(--tinte-leise)}
+.zutaten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;column-gap:.8rem}
+.zutaten li{display:contents}
+.zutaten .wie{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;line-height:1.5rem;padding:.375rem 0}
+.zutaten .was{line-height:1.5rem;padding:.375rem 0}
+.schritte{margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.gross{font-size:1.35rem;line-height:1.4}
+.fort{font-size:.85rem;color:var(--tinte-leise);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+.feld{display:flex;flex-direction:column;gap:.3rem}
+.feld label{font-weight:700}
+.feld input,.feld textarea,.feld select{border:2px solid var(--tinte-leise);border-radius:10px;padding:.65rem .7rem;background:var(--blatt);width:100%}
+.feld textarea{min-height:8rem;resize:vertical;line-height:1.5}
+.feld .hilfe{font-size:.82rem;color:var(--tinte-leise)}
+.foto{max-width:100%;max-height:14rem;border-radius:8px;border:1px solid var(--karo);object-fit:contain;align-self:flex-start}
+.kasten{background:var(--blatt);border:1px solid var(--karo);border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.kasten h3{font-size:1.1rem}
+.balken{height:.7rem;background:var(--karo);border-radius:99px;overflow:hidden}
+.balken i{display:block;height:100%;background:var(--gut);border-radius:99px}
+.fehler{color:var(--rand);font-weight:700}
+.gruppe{font-family:var(--font-display);font-size:1.05rem;color:var(--tinte-leise);margin-top:.3rem}
+.ursache{border-left:5px solid var(--rand)}
+.ursache dl{margin:0;display:flex;flex-direction:column;gap:.5rem}
+.ursache dt{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tinte-leise)}
+.ursache dd{margin:0}
+.retten{border:2px solid var(--gut);background:#eef8f2}
+.retten h3{color:var(--gut)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{min-height:2.8rem;padding:.3rem .9rem;border-radius:99px;border:2px solid var(--koenigsblau);background:var(--blatt);color:var(--koenigsblau);font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--koenigsblau);color:#fff}
+details.kasten summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:.2rem}
+details.kasten summary::-webkit-details-marker{display:none}
+details.kasten summary h3::after{content:" ›";color:var(--koenigsblau)}
+details.kasten[open] summary h3::after{content:" ⌄"}
+.passt{font-size:.85rem;color:var(--gut);font-weight:700}
+.haken{display:flex;gap:.7rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--karo);cursor:pointer}
+.haken input{width:1.5rem;height:1.5rem;flex:none;accent-color:var(--gut)}
+.haken input:checked ~ span{text-decoration:line-through;color:var(--tinte-leise)}
+.haken .wie{font-weight:700;font-variant-numeric:tabular-nums;min-width:4.5rem;text-align:right;white-space:nowrap}
+.plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.plan li{display:grid;grid-template-columns:4.6rem 1fr;gap:.7rem;align-items:baseline}
+.plan .wann{font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--koenigsblau);font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}
+.plan .wann small{display:block;font-family:var(--font-body);font-size:.7rem;color:var(--tinte-leise);font-weight:700}
+.sorte{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.sorte .menge button{width:2.8rem;height:2.8rem;font-size:1.5rem}
+.sorte .menge .zahl{min-width:2.2rem;font-size:1.3rem}
+.tagkarte dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem}
+.tagkarte dt{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tinte-leise);padding-top:.2rem}
+.tagkarte dd{margin:0}
+.marke.rot{background:#f6d9dc;color:#8d1c26}
+.marke.gelb{background:#fbeebd;color:#5c4700}
+.marke.gruen{background:#d9efe3;color:#145a37}
+.glas{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+.zweispalt{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.fuss{font-size:.78rem;color:var(--tinte-leise);display:flex;flex-direction:column;gap:.4rem;margin-top:auto;padding-top:.5rem}
+.fuss a{color:var(--koenigsblau)}
+.recht summary{cursor:pointer;color:var(--koenigsblau);text-decoration:underline;padding:.5rem 0}
+.recht p{margin:.5rem 0}
+.zumshop{display:flex;flex-direction:column;gap:.2rem;padding:.9rem 1rem;border:2px dashed var(--koenigsblau);border-radius:12px;color:var(--tinte);text-decoration:none;background:#fff}
+.zumshop b{font-family:var(--font-display);font-size:1.05rem}
+.zumshop span{font-size:.9rem;color:var(--tinte-leise)}
+.trick,.gruss,.etikett .zeile b{font-style:italic}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<template id="recht"><p><b>Impressum</b></p><p data-impressum>Angaben gemäß § 5 DDG:<br>
+    Davi Lobato<br>
+    c/o INSPIRATION4U MEDIA LLC<br>
+    6751 Forum Dr, Ste 240<br>
+    Orlando, FL 32821<br>
+    USA<br>
+    E-Mail: <a href="mailto:dividirenvato@gmail.com" style="color:inherit">dividirenvato@gmail.com</a></p>
+    <p>Verantwortlich für den Inhalt: Davi Lobato (Anschrift wie oben).<br>
+    Der Verkauf und die Zahlungsabwicklung erfolgen über Hotmart.<br>
+    Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p><p><b>Datenschutz</b></p>
+<p>Diese App setzt keine Cookies und verlangt keine Anmeldung. Ihre eigenen Rezepte, Ihr Vorrat, Ihre Häkchen und die Tage, an denen Sie die App geöffnet haben, werden nur auf Ihrem Gerät gespeichert und nicht an uns übertragen. Sie können sie jederzeit löschen, indem Sie die Website-Daten in Ihrem Browser löschen.</p>
+<p>Um zu sehen, ob die App genutzt wird, verwenden wir den Besucherzähler GoatCounter (goatcounter.com). Gezählt wird anonym: der Aufruf der App, welche Bereiche geöffnet und welche Funktionen benutzt werden, und ob es der erste, zweite oder ein späterer Tag der Nutzung ist. Es werden keine Cookies gesetzt, keine IP-Adressen gespeichert und keine Nutzerprofile erstellt. Der Inhalt Ihrer Rezepte wird nicht gezählt oder übertragen.</p></template>
+<script src="daten.js"></script>
+<script>
+/* ---------- Beispielrezepte (Mengen für die Grundportion) ---------- */
+const BEISPIELE = [
+  { id:"kartoffelsalat", titel:"Kartoffelsalat mit Essig und Öl", von:"Mutter, Lüneburger Heide", basis:4, einheit:"Personen", schritt:1,
+    trick:"Erst die Brühe, dann das Öl.",
+    zutaten:[
+      {m:1,e:"kg",n:"festkochende Kartoffeln"},{m:1,e:"",n:"Zwiebeln",n1:"Zwiebel"},{m:250,e:"ml",n:"heiße Fleischbrühe"},
+      {m:4,e:"EL",n:"Weißweinessig"},{m:1,e:"TL",n:"Senf"},{m:1,e:"TL",n:"Zucker"},{m:1,e:"TL",n:"Salz"},
+      {m:4,e:"EL",n:"Rapsöl"},{m:1,e:"Bund",n:"Schnittlauch"},{m:null,e:"",n:"Pfeffer aus der Mühle"}],
+    schritte:[
+      "Die Kartoffeln mit Schale in Salzwasser 20 bis 25 Minuten kochen, bis ein Messer leicht hineingleitet.",
+      "Abgießen, kurz ausdampfen lassen und noch warm pellen. In Scheiben schneiden, so dick wie ein kleiner Finger.",
+      "Die Zwiebel fein würfeln. Mit Brühe, Essig, Senf, Zucker und Salz einmal aufkochen.",
+      "Die heiße Brühe über die warmen Kartoffeln gießen und vorsichtig wenden. 30 Minuten ziehen lassen.",
+      "Erst jetzt das Öl unterheben. Mit Pfeffer abschmecken und den Schnittlauch darüberschneiden."] },
+  { id:"rotkohl", titel:"Rotkohl, der rot bleibt", von:"Mutter, Lüneburger Heide", basis:4, einheit:"Personen", schritt:1,
+    trick:"Den Essig gleich zum Kohl, nicht erst am Ende.",
+    zutaten:[
+      {m:1,e:"kg",n:"Rotkohl"},{m:2,e:"",n:"säuerliche Äpfel",n1:"säuerlicher Apfel"},{m:1,e:"",n:"Zwiebeln",n1:"Zwiebel"},
+      {m:2,e:"EL",n:"Schmalz oder Butter"},{m:3,e:"EL",n:"Rotweinessig"},{m:2,e:"EL",n:"Zucker"},
+      {m:250,e:"ml",n:"Apfelsaft oder Wasser"},{m:2,e:"",n:"Lorbeerblätter",n1:"Lorbeerblatt",ganz:true},{m:3,e:"",n:"Nelken",n1:"Nelke",ganz:true},{m:1,e:"TL",n:"Salz"}],
+    schritte:[
+      "Den Rotkohl vierteln, den Strunk herausschneiden und den Kohl in feine Streifen schneiden.",
+      "Die Streifen sofort mit Essig, Zucker und Salz mischen und kräftig durchkneten.",
+      "Zwiebel würfeln und im Schmalz glasig dünsten. Äpfel schälen, würfeln und dazugeben.",
+      "Den Kohl, den Apfelsaft, Lorbeer und Nelken dazugeben. Zugedeckt bei kleiner Hitze 60 Minuten schmoren, ab und zu umrühren.",
+      "Lorbeer und Nelken herausnehmen. Mit Salz, Zucker und einem Schuss Essig abschmecken."] },
+  { id:"spritzgebaeck", titel:"Spritzgebäck", von:"Mutter, aus dem alten Rezeptheft", basis:60, einheit:"Stück", schritt:30,
+    trick:"Erst die Form, dann die Kälte.",
+    zutaten:[
+      {m:250,e:"g",n:"weiche Butter"},{m:125,e:"g",n:"gesiebter Puderzucker"},{m:1,e:"Päckchen",n:"Vanillezucker"},
+      {m:1,e:"",n:"Eier (zimmerwarm)",n1:"Ei (zimmerwarm)"},{m:375,e:"g",n:"Mehl"},{m:null,e:"",n:"1 Prise Salz"}],
+    schritte:[
+      "Butter, Puderzucker, Vanillezucker und Salz kurz cremig rühren. Das Ei unterrühren.",
+      "Das Mehl nur so lange untermengen, bis der Teig glatt ist. Nicht kalt stellen.",
+      "Den weichen Teig in einen Spritzbeutel mit großer Sterntülle füllen, höchstens halb voll.",
+      "Stangen, Kringel oder ein S auf ein kaltes Blech mit Backpapier spritzen.",
+      "Das Blech 30 Minuten kalt stellen. Den Ofen auf 180 Grad Ober- und Unterhitze vorheizen.",
+      "10 bis 12 Minuten backen, bis die Ränder hell goldgelb sind. Auf dem Blech abkühlen lassen."] }
+];
+const ZETTEL_BEISPIEL = {
+  titel:"Mutters Rouladen", von:"Mutter", basis:4, einheit:"Personen",
+  zutaten:"4 Rinderrouladen\n4 TL mittelscharfer Senf\n8 Scheiben durchwachsener Speck\n2 Zwiebeln\n2 Gewürzgurken\n2 EL Butterschmalz\n500 ml Rinderbrühe\n1 EL Tomatenmark\nSalz und Pfeffer",
+  schritte:"Die Rouladen flach klopfen, salzen, pfeffern und mit Senf bestreichen.\nMit Speck, Zwiebelstreifen und Gurkenstreifen belegen, aufrollen und feststecken.\nIm Butterschmalz rundherum kräftig anbraten und herausnehmen.\nTomatenmark im Bratensatz kurz anrösten und mit der Brühe ablöschen.\nDie Rouladen zurück in den Topf legen und zugedeckt 90 Minuten leise schmoren.",
+  trick:"Scharf anbraten, leise schmoren." };
+
+/* ---------- Anonyme Zaehlung (GoatCounter, ohne Cookies) ----------
+   Zaehlt nur auf den Adressen in ZAEHL_ORTE; in der Vorschau und lokal passiert nichts. */
+const SHOP = "https://irmgards-rezeptheft.netlify.app/";
+const RECHT = ((document.getElementById("recht")||{}).innerHTML||"").trim();
+const ZAEHLER = "https://irmgard.goatcounter.com/count";
+const ZAEHL_ORTE = ["irmgards-rezeptheft.de", "www.irmgards-rezeptheft.de", "irmgards-rezeptheft.netlify.app", "davipinheiro101.github.io"];
+const zaehlbar = ZAEHL_ORTE.includes(location.hostname);
+const gezaehlt = new Set(), wartend = [];
+function zaehle(name){
+  if(!zaehlbar || gezaehlt.has(name)) return; gezaehlt.add(name);
+  const f = ()=>{ try{ window.goatcounter.count({path:"kueche-"+name, title:"Irmgards Küche: "+name, event:true}); }catch(e){} };
+  if(window.goatcounter && window.goatcounter.count) f(); else wartend.push(f);
+}
+function zaehlerStart(){
+  if(!zaehlbar) return;
+  window.goatcounter = {no_onload:true};
+  const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = ZAEHLER;
+  s.onload = ()=>{ try{ window.goatcounter.count({path:location.pathname}); }catch(e){} wartend.splice(0).forEach(f=>f()); };
+  document.head.appendChild(s);
+  // Wievielter Besuchstag auf diesem Geraet? Nur die Tageszahl wird gemeldet, kein Datum.
+  try{ const k = "irmgards-kueche-tage", heute = new Date().toISOString().slice(0,10), t = JSON.parse(localStorage.getItem(k)||"[]");
+    if(!t.includes(heute)){ t.push(heute); localStorage.setItem(k, JSON.stringify(t.slice(-40))); zaehle("besuchstag-"+(t.length>=3?"3plus":t.length)); } }catch(e){}
+}
+
+/* ---------- Zustand ---------- */
+const SCHLUESSEL = "irmgards-kueche-v1";
+let Z = { ansicht:"start", rezept:null, eigene:[], menge:{}, schrift:1, koch:null, entwurf:null, loeschen:false, panne:{g:null,p:null}, reste:[], fest:{wahl:[],gaeste:6,zeit:"18:00"}, back:{}, haken:{}, vorrat:null, vneu:{name:"",menge:"",monat:"",jahr:""}, vfehler:"" };
+let fotoUrl = null; // bleibt nur im Speicher
+function laden(start){
+  try{ const g = JSON.parse(localStorage.getItem(SCHLUESSEL)||"null"); if(g){ Z.eigene=g.eigene||[]; Z.menge=g.menge||{}; Z.schrift=g.schrift??1; if(g.fest) Z.fest=g.fest; if(g.back) Z.back=g.back; if(Array.isArray(g.vorrat)) Z.vorrat=g.vorrat; } }catch(e){}
+  if(start && typeof start==="object" && start.ansicht) Z = Object.assign(Z,start);
+}
+function sichern(){ try{ localStorage.setItem(SCHLUESSEL, JSON.stringify({eigene:Z.eigene,menge:Z.menge,schrift:Z.schrift,fest:Z.fest,back:Z.back,vorrat:Z.vorrat})); }catch(e){} }
+const alle = () => BEISPIELE.concat(Z.eigene);
+const finde = id => alle().find(r=>r.id===id);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Mengen umrechnen ---------- */
+const BRUCH = {0.25:"¼",0.5:"½",0.75:"¾"};
+function zahlText(v){
+  const g = Math.floor(v), r = Math.round((v-g)*4)/4;
+  if(r===0) return String(g).replace(".",",");
+  if(r===1) return String(g+1);
+  return (g? g+" " : "") + BRUCH[r];
+}
+function menge(z, faktor){
+  if(z.m==null) return {wie:"", was:z.n};
+  let m = z.m*faktor, e = z.e;
+  if(faktor===1 && e!=="kg" && e!=="l") return {wie:(zahlText(m)+" "+e).trim(), was:(m<=1&&z.n1)?z.n1:z.n};
+  if(e==="kg"){ if(m<1){m*=1000;e="g";} else return {wie:String(Math.round(m*10)/10).replace(".",",")+" kg", was:z.n}; }
+  if(e==="l"){ if(m<1){m*=1000;e="ml";} else return {wie:String(Math.round(m*10)/10).replace(".",",")+" l", was:z.n}; }
+  if(e==="g"||e==="ml"){ const s = m<250?5:10; m = Math.max(5, Math.round(m/s)*s); return {wie:m+" "+e, was:z.n}; }
+  m = z.ganz ? Math.max(1,Math.round(m)) : Math.round(m*4)/4;
+  if(m<=0) return {wie:"etwas", was:z.n1||z.n};
+  return {wie:(zahlText(m)+" "+e).trim(), was:(m<=1&&z.n1)?z.n1:z.n};
+}
+function zeileLesen(t){
+  t = t.trim(); if(!t) return null;
+  const x = (" "+t).match(/^\s*(\d+(?:[.,]\d+)?|½|¼|¾)\s*(kg|g|ml|l|EL|TL|Prisen?|Bund|Päckchen|Pck\.?|Scheiben?|Stück|Dosen?|Tassen?)?\s+(.+)$/i);
+  if(!x) return {m:null,e:"",n:t};
+  const w = {"½":.5,"¼":.25,"¾":.75}[x[1]] ?? parseFloat(x[1].replace(",","."));
+  return {m:w, e:x[2]||"", n:x[3]};
+}
+
+/* ---------- Vorlesen ---------- */
+const kannVorlesen = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+function vorlesen(text){
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang="de-DE"; u.rate=.9; speechSynthesis.speak(u); }catch(e){}
+}
+/* Schritte, die es mit Irmgards Stimme gibt: audio/<rezept>-<schritt>.mp3 */
+const STIMME = {kartoffelsalat:5, rotkohl:5, spritzgebaeck:6};
+let ton = null;
+function still(){ try{ speechSynthesis.cancel(); }catch(e){} if(ton){ try{ ton.pause(); }catch(e){} ton = null; } }
+function irmgardLiest(r, i){
+  still();
+  if(!(STIMME[r.id]>i)){ vorlesen(r.schritte[i]); return; }
+  const a = new Audio("audio/"+r.id+"-"+i+".mp3"); ton = a;
+  const ersatz = ()=>{ if(ton===a){ ton = null; vorlesen(r.schritte[i]); } };
+  a.addEventListener("error", ersatz);
+  const p = a.play(); if(p&&p.catch) p.catch(ersatz);
+}
+
+/* ---------- Ansichten ---------- */
+const TITEL = {start:"Irmgards Küche", heft:"Mein Rezeptheft", rezept:"Rezept", neu:"Neues Rezept", hilfe:"Hilfe am Herd", panne:"Was ist schiefgegangen?", reste:"Resteküche", planen:"Planen & Sparen", fest:"Festtags-Planer", back:"Plätzchen-Planer", woche:"Wochenplan für 70 Euro", vorrat:"Vorratskammer"};
+const HASH = {start:"", heft:"heft", rezept:"heft", neu:"heft", hilfe:"hilfe", panne:"hilfe", reste:"hilfe", planen:"planen", fest:"planen", back:"planen", woche:"planen", vorrat:"planen"};
+const HILFE = window.HILFE||[], RESTE = window.RESTE||[];
+const PLAN = window.PLAN||{gerichte:[],woche:{regeln:[],gerichte:[],tag:[],summe:""}};
+function kopf(){
+  const zurueck = Z.ansicht!=="start" ? `<button class="zurueck" data-a="zurueck">‹ Zurück</button>` : "";
+  return `<header class="kopf${Z.ansicht!=="start"?" unter":""}">${zurueck}<h1>${TITEL[Z.ansicht]}</h1>
+    <div class="schrift" role="group" aria-label="Schriftgröße">
+      ${[0,1,2].map(i=>`<button data-a="schrift" data-w="${i}" aria-pressed="${Z.schrift===i}" aria-label="Schrift ${["normal","groß","sehr groß"][i]}" style="font-size:${[.8,1,1.25][i]}rem">A</button>`).join("")}
+    </div></header>`;
+}
+function start(){
+  return `<section class="deckel">
+      <div class="etikett">
+        <div class="zeile">Name <b>Irmgard</b></div>
+        <div class="zeile">Fach <b>Kochen &amp; Backen</b></div>
+        <div class="zeile">Heft <b>für die Familie</b></div>
+      </div>
+      <p class="gruss">Moin, meine Liebe. Was machen wir heute?</p>
+    </section>
+    <nav class="bereiche" aria-label="Bereiche">
+      <button class="bereich" data-a="geh" data-w="heft"><span class="nr">1</span><span><h2>Mein Rezeptheft</h2><p>${alle().length} Rezepte. Umrechnen, vorlesen lassen, eigene aufnehmen.</p></span></button>
+      <button class="bereich" data-a="geh" data-w="hilfe"><span class="nr">2</span><span><h2>Hilfe am Herd</h2><p>Etwas ist schiefgegangen? Irmgard sagt, woran es lag.</p></span></button>
+      <button class="bereich" data-a="geh" data-w="planen"><span class="nr">3</span><span><h2>Planen &amp; Sparen</h2><p>Festessen, Plätzchen und der Wochenplan für 70 Euro.</p></span></button>
+    </nav>
+    <a class="zumshop" href="${SHOP}?utm_campaign=kueche" onclick="zaehle('zum-shop')"><b>Irmgards Rezepthefte zum Ausdrucken</b><span>Alle Tricks und Rezepte in großer Schrift, als PDF. Hier ansehen ›</span></a>
+    <footer class="fuss"><p>Irmgard ist eine fiktive Erzählfigur. Ihre Stimme ist mit KI erstellt. Zeiten und Temperaturen sind Richtwerte, jeder Herd ist anders.</p>
+      <p>Die App setzt keine Cookies. Sie zählt anonym, welche Bereiche geöffnet werden. ${RECHT?"":`<a href="${SHOP}">Impressum und Datenschutz</a>`}</p>
+      ${RECHT?`<details class="recht"><summary>Impressum und Datenschutz</summary>${RECHT}</details>`:""}</footer>`;
+}
+function heft(){
+  const n = Z.eigene.length, ziel = 10;
+  return `<div class="reihe"><button class="knopf" data-a="neu">+ Neues Rezept aufnehmen</button></div>
+    <ul class="liste">${alle().map(r=>`<li><button class="karte" data-a="rezept" data-w="${esc(r.id)}">
+        <span><h3>${esc(r.titel)}${r.eigen?` <span class="marke eigen">von Ihnen</span>`:""}</h3><p>${esc(r.von||"")} · für ${r.basis} ${esc(r.einheit)}</p></span><span class="pfeil" aria-hidden="true">›</span></button></li>`).join("")}</ul>
+    <section class="kasten"><h3>Ihr Heft für die Enkel</h3>
+      <p>${n===0?"Sie haben noch kein eigenes Rezept aufgenommen.":`Sie haben ${n} eigene${n===1?"s Rezept":" Rezepte"} aufgenommen.`} Ab ${ziel} Rezepten können Sie Ihr Heft drucken lassen.</p>
+      <div class="balken" role="img" aria-label="${n} von ${ziel} Rezepten"><i style="width:${Math.min(100,n/ziel*100)}%"></i></div>
+      <p class="hinweis">Das gedruckte Heft kommt bald.</p></section>
+    <p class="hinweis">Ihre eigenen Rezepte werden nur auf diesem Gerät gespeichert. Auf einem anderen Telefon oder Computer sehen Sie sie nicht.</p>`;
+}
+function rezept(){
+  const r = finde(Z.rezept); if(!r){ Z.ansicht="heft"; return heft(); }
+  const jetzt = Z.menge[r.id] ?? r.basis, f = jetzt/r.basis, st = r.schritt||1;
+  if(Z.koch!=null){
+    const i = Z.koch, letzter = i===r.schritte.length-1;
+    return `<article class="blatt"><p class="fort">Schritt ${i+1} von ${r.schritte.length} · ${esc(r.titel)}</p>
+        <p class="gross" aria-live="polite">${esc(r.schritte[i])}</p></article>
+      ${STIMME[r.id]>i?`<div class="reihe"><button class="knopf zweit" data-a="lies">Irmgard liest den Schritt vor</button></div>`:kannVorlesen?`<div class="reihe"><button class="knopf zweit" data-a="lies">Diesen Schritt vorlesen</button></div>`:""}
+      <div class="reihe"><button class="knopf zweit" data-a="kschritt" data-w="-1" ${i===0?"disabled":""}>‹ Zurück</button>
+        ${letzter?`<button class="knopf" data-a="kende">Fertig</button>`:`<button class="knopf" data-a="kschritt" data-w="1">Weiter ›</button>`}</div>
+      <div class="reihe"><button class="knopf zweit klein" data-a="kende">Zum ganzen Rezept</button></div>`;
+  }
+  return `<article class="blatt">
+      <div><h2>${esc(r.titel)}</h2><p class="herkunft">${esc(r.von||"")}</p></div>
+      ${r.trick?`<p class="trick"><small>Der Satz dazu</small>„${esc(r.trick)}“</p>`:""}
+      <div><p class="fort">Wie viel?</p>
+        <div class="menge"><button data-a="menge" data-w="${-st}" aria-label="weniger" ${jetzt-st<st?"disabled":""}>−</button>
+          <span class="zahl" aria-live="polite">${jetzt} ${esc(r.einheit)}</span>
+          <button data-a="menge" data-w="${st}" aria-label="mehr" ${jetzt+st>r.basis*3?"disabled":""}>+</button></div>
+        ${f!==1?`<p class="hinweis">Umgerechnet von ${r.basis} ${esc(r.einheit)}. Garzeiten bleiben fast gleich, nehmen Sie einen kleineren oder größeren Topf und prüfen Sie früher.</p>`:""}</div>
+      <div><p class="fort">Zutaten</p><ul class="zutaten">${r.zutaten.map(z=>{const x=menge(z,f);return `<li><span class="wie">${esc(x.wie)}</span><span class="was">${esc(x.was)}</span></li>`}).join("")}</ul></div>
+      <div><p class="fort">So geht es</p><ol class="schritte">${r.schritte.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
+    </article>
+    <div class="reihe"><button class="knopf" data-a="kstart">Schritt für Schritt kochen</button></div>
+    ${r.eigen?`<div class="reihe">${Z.loeschen?`<button class="knopf weg" data-a="weg2">Ja, endgültig löschen</button><button class="knopf zweit" data-a="weg0">Nein, behalten</button>`:`<button class="knopf weg klein" data-a="weg1">Dieses Rezept löschen</button>`}</div>`:""}`;
+}
+function neu(){
+  const e = Z.entwurf;
+  if(!e) return `<section class="kasten"><h3>Rezept eintippen</h3>
+        <p>Schreiben Sie das Rezept in Ruhe ab, Zeile für Zeile.</p>
+        <button class="knopf" data-a="tippen">Leeres Blatt öffnen</button></section>
+      <section class="kasten"><h3>Vom Zettel abfotografieren <span class="marke">kommt bald</span></h3>
+        <p class="hinweis">Bald können Sie den alten Rezeptzettel einfach fotografieren, und die App schreibt ihn für Sie ab.</p></section>`;
+  return `${fotoUrl?`<img class="foto" src="${fotoUrl}" alt="Ihr Foto vom Rezeptzettel">`:""}
+    ${e.ausFoto?`<p class="hinweis"><b>Beispieltext.</b> In der fertigen App liest Irmgard Ihren Zettel selbst, und Sie verbessern nur noch. In dieser Vorschau steht hier ein Musterrezept.</p>`:""}
+    <form id="formular" class="kasten" novalidate>
+      <div class="feld"><label for="f-titel">Wie heißt das Rezept?</label><input id="f-titel" data-f="titel" value="${esc(e.titel)}" autocomplete="off"></div>
+      <div class="feld"><label for="f-von">Von wem ist es?</label><input id="f-von" data-f="von" value="${esc(e.von)}" placeholder="zum Beispiel: Oma Hedwig, Schwaben" autocomplete="off"></div>
+      <div class="feld"><label for="f-basis">Für wie viele Personen?</label><input id="f-basis" data-f="basis" type="number" inputmode="numeric" min="1" max="24" value="${esc(e.basis)}"></div>
+      <div class="feld"><label for="f-zutaten">Zutaten</label><textarea id="f-zutaten" data-f="zutaten">${esc(e.zutaten)}</textarea><span class="hilfe">Eine Zutat pro Zeile, die Menge vorn. Beispiel: 500 g Mehl</span></div>
+      <div class="feld"><label for="f-schritte">Zubereitung</label><textarea id="f-schritte" data-f="schritte">${esc(e.schritte)}</textarea><span class="hilfe">Ein Schritt pro Zeile.</span></div>
+      <div class="feld"><label for="f-trick">Ein Satz, den sie immer dazu sagte</label><input id="f-trick" data-f="trick" value="${esc(e.trick)}" autocomplete="off"><span class="hilfe">Wenn Ihnen keiner einfällt, lassen Sie das Feld leer.</span></div>
+      ${e.fehler?`<p class="fehler" role="alert">${esc(e.fehler)}</p>`:""}
+      <div class="reihe"><button class="knopf" type="submit">Ins Heft schreiben</button><button class="knopf zweit" type="button" data-a="verwerfen">Verwerfen</button></div>
+    </form>`;
+}
+function hilfe(){
+  return `<nav class="bereiche" aria-label="Hilfe am Herd">
+      <button class="bereich" data-a="geh" data-w="panne"><span class="nr">?</span><span><h2>Was ist schiefgegangen?</h2><p>Gericht und Fehler antippen. Irmgard sagt, woran es lag und was Sie tun können.</p></span></button>
+      <button class="bereich" data-a="geh" data-w="reste"><span class="nr">R</span><span><h2>Resteküche</h2><p>Antippen, was noch da ist, und sehen, was sich daraus kochen lässt.</p></span></button>
+    </nav>`;
+}
+function panne(){
+  if(!HILFE.length) return `<p class="fehler">Die Hilfetexte konnten nicht geladen werden.</p>`;
+  const g = HILFE.find(x=>x.id===Z.panne.g);
+  if(!g) return `<p>Welches Gericht macht Ihnen Kummer?</p>`+["Herzhaft","Backen"].map(gr=>{
+      const l = HILFE.filter(x=>x.gruppe===gr); if(!l.length) return "";
+      return `<h2 class="gruppe">${gr}</h2><ul class="liste">${l.map(x=>`<li><button class="karte" data-a="pg" data-w="${esc(x.id)}"><span><h3>${esc(x.gericht)}</h3><p>${x.probleme.length} häufige Pannen</p></span><span class="pfeil" aria-hidden="true">›</span></button></li>`).join("")}</ul>`}).join("");
+  const p = Z.panne.p==null ? null : g.probleme[Z.panne.p];
+  if(!p) return `<p><b>${esc(g.gericht)}.</b> Was ist passiert?</p>
+      <ul class="liste">${g.probleme.map((x,i)=>`<li><button class="karte" data-a="pp" data-w="${i}"><span><h3>${esc(x.frage)}</h3></span><span class="pfeil" aria-hidden="true">›</span></button></li>`).join("")}</ul>`;
+  return `<article class="blatt"><div><p class="fort">${esc(g.gericht)}</p><h2>${esc(p.frage)}</h2></div>
+      ${g.trick?`<p class="trick"><small>Der Satz dazu</small>„${esc(g.trick)}“</p>`:""}</article>
+    ${p.retten?`<section class="kasten retten"><h3>Jetzt noch retten</h3><p>${esc(p.retten)}</p></section>`:""}
+    <h2 class="gruppe">${p.ursachen.length>1?"Daran kann es gelegen haben":"Daran hat es gelegen"}</h2>
+    ${p.ursachen.map(u=>`<section class="kasten ursache"><h3>${esc(u.fehler)}</h3><dl><div><dt>Warum</dt><dd>${esc(u.grund)}</dd></div><div><dt>Beim nächsten Mal</dt><dd>${esc(u.besser)}</dd></div></dl></section>`).join("")}
+    <div class="reihe">${kannVorlesen?`<button class="knopf zweit" data-a="pvor">Vorlesen</button>`:""}<button class="knopf" data-a="pneu">Andere Panne</button></div>`;
+}
+function reste(){
+  if(!RESTE.length) return `<p class="fehler">Die Resterezepte konnten nicht geladen werden.</p>`;
+  const alleZ = [...new Set(RESTE.flatMap(x=>x.aus))].sort((a,b)=>a.localeCompare(b,"de"));
+  const wahl = Z.reste.filter(z=>alleZ.includes(z));
+  const treffer = RESTE.map(x=>({x, n:x.aus.filter(z=>wahl.includes(z)).length})).filter(t=>!wahl.length||t.n>0).sort((a,b)=>b.n-a.n);
+  return `<p>Was ist noch da? Tippen Sie alles an.</p>
+    <div class="chips">${alleZ.map(z=>`<button class="chip" data-a="rz" data-w="${esc(z)}" aria-pressed="${wahl.includes(z)}">${esc(z)}</button>`).join("")}</div>
+    <h2 class="gruppe">${wahl.length?(treffer.length?`Das können Sie daraus kochen`:`Dazu steht noch nichts im Heft`):`Alle Resteessen`}</h2>
+    ${treffer.map(({x,n})=>`<details class="kasten"><summary><h3>${esc(x.titel)}</h3>
+        ${wahl.length?`<span class="passt">${n} von ${x.aus.length} Zutaten haben Sie</span>`:""}
+        <span class="hinweis">${esc(x.kurz)}</span></summary>
+        <p><b>Dafür brauchen Sie:</b> ${x.aus.map(esc).join(", ")}</p>
+        ${x.so.length?`<ol class="schritte">${x.so.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}</details>`).join("")}`;
+}
+/* ---------- Planen & Sparen ---------- */
+function summe(posten){
+  const m = new Map();
+  for(const {z,f} of posten){ const k = z.n+"|"+(z.m==null?"":z.e); const o = m.get(k)||{n:z.n,e:z.e,m:z.m==null?null:0}; if(z.m!=null) o.m += z.m*f; m.set(k,o); }
+  const namen = new Map();
+  for(const o of m.values()){ const e = namen.get(o.n)||{n:o.n,e:"",teile:[]}; if(o.m!=null) e.teile.push(kaufText(o)); namen.set(o.n,e); }
+  return [...namen.values()].map(e=>({n:e.n,e:"",wie:e.teile.join(" + ")})).sort((a,b)=>a.n.localeCompare(b.n,"de"));
+}
+function kaufText(o){
+  if(o.m==null) return "";
+  const m = o.m, e = o.e;
+  if(e==="g"||e==="ml"){ if(m>=1000) return String(Math.ceil(m/100)/10).replace(".",",")+(e==="g"?" kg":" l"); const s = m<250?5:10; return Math.max(5,Math.ceil(m/s-1e-9)*s)+" "+e; }
+  if(e==="EL"||e==="TL"||e==="Prise") return zahlText(Math.max(.5,Math.round(m*2)/2))+" "+e;
+  return (Math.ceil(m-1e-9)+" "+(e==="Stück"?"":e)).trim();
+}
+function zettel(liste, vor){
+  if(!liste.length) return "";
+  return `<section class="kasten"><h3>Einkaufszettel</h3><p class="hinweis">Haken Sie ab, was schon im Haus ist.${liste.some(o=>!o.wie)&&vor!=="w:"?" Wo keine Menge steht, nennt Irmgard im Video keine. Nehmen Sie dort die Menge aus Ihrem eigenen Rezept.":""}</p><div>${liste.map(o=>{const k=vor+o.n+"|"+(o.e||"");return `<label class="haken"><input type="checkbox" data-h="${esc(k)}" ${Z.haken[k]?"checked":""}><span class="wie">${esc(o.wie!=null?o.wie:kaufText(o))}</span><span>${esc(o.n)}</span></label>`}).join("")}</div></section>`;
+}
+function uhr(zeit, vor){
+  const [h,m] = zeit.split(":").map(Number), t = h*60+m-vor, u = ((t%1440)+1440)%1440;
+  return {text:String(Math.floor(u/60)).padStart(2,"0")+":"+String(u%60).padStart(2,"0"), vortag:t<0};
+}
+function planen(){
+  return `<nav class="bereiche" aria-label="Planen und Sparen">
+      <button class="bereich" data-a="geh" data-w="fest"><span class="nr">F</span><span><h2>Festtags-Planer</h2><p>Gerichte und Gäste wählen. Heraus kommen Einkaufszettel und Zeitplan.</p></span></button>
+      <button class="bereich" data-a="geh" data-w="back"><span class="nr">P</span><span><h2>Plätzchen-Planer</h2><p>Sorten wählen. Die App rechnet die Zutaten zusammen und ordnet den Backtag.</p></span></button>
+      <button class="bereich" data-a="geh" data-w="woche"><span class="nr">W</span><span><h2>Wochenplan für 70 Euro</h2><p>Sieben Tage Essen nach Irmgards zwölf Regeln, mit Einkaufszettel.</p></span></button>
+      <button class="bereich" data-a="geh" data-w="vorrat"><span class="nr">V</span><span><h2>Vorratskammer</h2><p>Aufschreiben, was im Keller steht und bis wann es gut ist.</p></span></button>
+    </nav>`;
+}
+function fest(){
+  const G = PLAN.gerichte.filter(g=>g.art==="fest"), F = Z.fest, wahl = G.filter(g=>F.wahl.includes(g.id));
+  if(!G.length) return `<p class="fehler">Die Rezepte konnten nicht geladen werden.</p>`;
+  let aus = "";
+  if(wahl.length){
+    const liste = summe(wahl.flatMap(g=>g.zutaten.map(z=>({z,f:F.gaeste/g.basis}))));
+    const st = wahl.flatMap(g=>(g.ablauf||[]).map(s=>({g,s})));
+    const fr = st.filter(x=>x.s.wann==="frueher").sort((a,b)=>(b.s.tage||0)-(a.s.tage||0));
+    const vt = st.filter(x=>x.s.wann==="vortag");
+    const ft = st.filter(x=>x.s.wann==="festtag"&&x.s.vor!=null).sort((a,b)=>b.s.vor-a.s.vor);
+    const fo = st.filter(x=>x.s.wann==="festtag"&&x.s.vor==null);
+    const zeile = (wann,x)=>`<li><span class="wann">${wann}</span><span><b>${esc(x.g.name)}.</b> ${esc(x.s.text)}</span></li>`;
+    aus = zettel(liste,"f:")
+      + (fr.length?`<section class="kasten"><h3>Schon früher erledigen</h3><ul class="plan">${fr.map(x=>zeile(x.s.tage?`${x.s.tage}<small>${x.s.tage===1?"Tag":"Tage"} vorher</small>`:"",x)).join("")}</ul></section>`:"")
+      + (vt.length?`<section class="kasten"><h3>Am Vortag</h3><ul class="plan">${vt.map(x=>zeile("",x)).join("")}</ul></section>`:"")
+      + (ft.length||fo.length?`<section class="kasten"><h3>Am Festtag, Essen um ${esc(F.zeit)} Uhr</h3><p class="hinweis">Die Uhrzeiten gelten für die Mengen aus Irmgards Rezept. Ist Ihr Braten viel größer, fangen Sie früher an.</p>
+          ${ft.length?`<ul class="plan">${ft.map(x=>{const u=uhr(F.zeit,x.s.vor);return zeile(u.text+(u.vortag?"<small>am Vortag</small>":""),x)}).join("")}</ul>`:""}
+          ${fo.length?`<p class="fort">Ohne feste Uhrzeit</p><ul class="plan">${fo.map(x=>zeile("",x)).join("")}</ul>`:""}</section>`:"");
+  }
+  return `<section class="kasten"><h3>Wie viele sitzen am Tisch?</h3>
+      <div class="menge"><button data-a="fg" data-w="-1" aria-label="weniger" ${F.gaeste<=1?"disabled":""}>−</button><span class="zahl" aria-live="polite">${F.gaeste} Personen</span><button data-a="fg" data-w="1" aria-label="mehr" ${F.gaeste>=16?"disabled":""}>+</button></div>
+      <div class="feld"><label for="fest-zeit">Wann wird gegessen?</label><input type="time" id="fest-zeit" value="${esc(F.zeit)}" step="300"></div></section>
+    <section class="kasten"><h3>Was kommt auf den Tisch?</h3>
+      <div class="chips">${G.map(g=>`<button class="chip" data-a="fw" data-w="${esc(g.id)}" aria-pressed="${F.wahl.includes(g.id)}">${esc(g.name)}</button>`).join("")}</div></section>
+    ${wahl.length?aus:`<p class="hinweis">Tippen Sie die Gerichte an. Dann erscheinen Einkaufszettel und Zeitplan.</p>`}`;
+}
+function back(){
+  const G = PLAN.gerichte.filter(g=>g.art==="gebaeck"), wahl = G.filter(g=>Z.back[g.id]>0);
+  if(!G.length) return `<p class="fehler">Die Rezepte konnten nicht geladen werden.</p>`;
+  let aus = "";
+  if(wahl.length){
+    const liste = summe(wahl.flatMap(g=>g.zutaten.map(z=>({z,f:Z.back[g.id]}))));
+    const vor = wahl.flatMap(g=>(g.ablauf||[]).filter(s=>s.wann!=="festtag").map(s=>({g,s}))).sort((a,b)=>(b.s.tage||0)-(a.s.tage||0));
+    const ofen = wahl.filter(g=>g.ofen&&g.ofen.grad&&(g.ablauf||[]).some(s=>s.wann==="festtag")).sort((a,b)=>a.ofen.grad-b.ofen.grad);
+    const lager = wahl.filter(g=>g.haltbar||g.lagern);
+    aus = zettel(liste,"b:")
+      + (vor.length?`<section class="kasten"><h3>Vor dem Backtag</h3><ul class="plan">${vor.map(x=>`<li><span class="wann">${x.s.tage?`${x.s.tage}<small>${x.s.tage===1?"Tag":"Tage"} vorher</small>`:`<small>am Vortag</small>`}</span><span><b>${esc(x.g.name)}.</b> ${esc(x.s.text)}</span></li>`).join("")}</ul></section>`:"")
+      + (ofen.length?`<section class="kasten"><h3>Reihenfolge im Ofen</h3><p class="hinweis">Von der niedrigsten zur höchsten Temperatur. So muss der Ofen zwischendurch nicht abkühlen.</p>
+          <ul class="plan">${ofen.map(g=>`<li><span class="wann">${g.ofen.grad}°</span><span><b>${esc(g.name)}.</b> ${esc([g.ofen.art, g.ofen.minuten?g.ofen.minuten+" Minuten":""].filter(Boolean).join(", "))}</span></li>`).join("")}</ul></section>`:"")
+      + wahl.map(g=>{const s=(g.ablauf||[]).filter(x=>x.wann==="festtag");return s.length?`<details class="kasten"><summary><h3>${esc(g.name)}: die Schritte</h3></summary><ol class="schritte">${s.map(x=>`<li>${esc(x.text)}</li>`).join("")}</ol></details>`:""}).join("")
+      + (lager.length?`<section class="kasten"><h3>Aufbewahren</h3>${lager.map(g=>`<p><b>${esc(g.name)}.</b> ${esc([g.haltbar,g.lagern].filter(Boolean).join(" "))}</p>`).join("")}</section>`:"");
+  }
+  return `<section class="kasten"><h3>Was wird gebacken, und wie oft das Rezept?</h3>
+      ${G.map(g=>{const n=Z.back[g.id]||0;return `<div class="sorte"><span><b>${esc(g.name)}</b><br><span class="hinweis">${/^(Rezept|Portion)$/.test(g.einheit) ? (n?`${n} mal das Rezept`:`noch nicht gewählt`) : (n?`${n} mal, das sind ${n*g.basis} ${esc(g.einheit)}`:`ein Rezept ergibt ${g.basis} ${esc(g.einheit)}`)}</span></span>
+        <span class="menge"><button data-a="bm" data-w="${esc(g.id)}|-1" aria-label="${esc(g.name)} weniger" ${n<=0?"disabled":""}>−</button><span class="zahl">${n}</span><button data-a="bm" data-w="${esc(g.id)}|1" aria-label="${esc(g.name)} mehr" ${n>=4?"disabled":""}>+</button></span></div>`}).join("")}</section>
+    ${wahl.length?aus:`<p class="hinweis">Stellen Sie bei jeder Sorte ein, wie oft Sie das Rezept backen.</p>`}`;
+}
+const WOCHENTAGE = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+function wochenplan(){
+  const W = PLAN.woche, von = m=>W.gerichte.filter(g=>g.mahlzeit===m);
+  const fr = von("Frühstück"), ab = von("Abendbrot"), mi = W.gerichte.filter(g=>g.mahlzeit!=="Frühstück"&&g.mahlzeit!=="Abendbrot").slice().sort((a,b)=>(b.tage||1)-(a.tage||1));
+  const tage = [];
+  for(const g of mi){ for(let i=0;i<(g.tage||1)&&tage.length<7;i++) tage.push({g, rest:i>0, seit:WOCHENTAGE[tage.length-i]}); if(tage.length>=7) break; }
+  return tage.map((t,i)=>({tag:WOCHENTAGE[i], fr:fr.length?fr[i%fr.length]:null, mi:t, ab:(ab.length&&(i===1||i===4))?ab[(i===4?1:0)%ab.length]:null}));
+}
+function woche(){
+  const W = PLAN.woche; if(!W.gerichte.length) return `<p class="fehler">Der Wochenplan konnte nicht geladen werden.</p>`;
+  const P = wochenplan(), benutzt = new Set(P.flatMap(d=>[d.fr,d.mi.g,d.ab]).filter(Boolean));
+  const kauf = [...new Set([...benutzt].flatMap(g=>g.zutaten))].sort((a,b)=>a.localeCompare(b,"de")).map(n=>({n,e:"",wie:""}));
+  const abendText = ((W.tag||[]).find(t=>t.mahlzeit==="Abendbrot")||{}).gericht||"";
+  const zeile = (was,g,zusatz)=>g?`<dt>${was}</dt><dd><b>${esc(g.titel)}</b>${zusatz||""}${g.kosten?`<br><span class="hinweis">${esc(g.kosten)}</span>`:""}</dd>`:"";
+  return `${W.summe?`<p>${esc(W.summe)}</p>`:""}
+    <p class="hinweis">Die Gerichte stammen aus Irmgards zwölf Regeln. Die Reihenfolge der Tage ist ein Vorschlag.</p>
+    ${P.map(d=>`<section class="kasten tagkarte"><h3>${d.tag}</h3><dl>${zeile("Früh",d.fr)}${zeile("Mittag",d.mi.g,d.mi.rest?` <span class="marke gruen">aus dem Topf von ${d.mi.seit}</span>`:"")}${d.ab?zeile("Abend",d.ab):(abendText?`<dt>Abend</dt><dd>${esc(abendText)}</dd>`:"")}</dl></section>`).join("")}
+    ${zettel(kauf,"w:")}
+    ${W.tag&&W.tag.length?`<section class="kasten tagkarte"><h3>So sieht ein Tag bei Irmgard aus</h3><dl>${W.tag.map(t=>`<dt>${esc(t.mahlzeit)}</dt><dd><b>${esc(t.gericht)}</b>${t.kosten?`<br><span class="hinweis">${esc(t.kosten)}</span>`:""}</dd>`).join("")}</dl></section>`:""}
+    ${W.regeln.length?`<details class="kasten"><summary><h3>Die zwölf Regeln</h3></summary><ol class="schritte">${W.regeln.map(x=>`<li>${esc(String(x).replace(/^Regel \d+:\s*/,""))}</li>`).join("")}</ol></details>`:""}`;
+}
+const MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const heuteYM = ()=>{ const d = new Date(); return d.getFullYear()*12+d.getMonth(); };
+function vorratStart(){
+  if(Array.isArray(Z.vorrat)) return;
+  const j = heuteYM();
+  Z.vorrat = [{id:"b1",name:"Gänseschmalz",menge:"1 Steintopf",bis:j-1,beispiel:true},{id:"b2",name:"Rotkohl, eingekocht",menge:"4 Gläser",bis:j+1,beispiel:true},{id:"b3",name:"Pflaumenmus",menge:"6 Gläser",bis:j+8,beispiel:true}];
+}
+function vorrat(){
+  const j = heuteYM(), jahr = Math.floor(j/12), l = Z.vorrat.slice().sort((a,b)=>a.bis-b.bis), n = Z.vneu;
+  const stand = x=> x.bis<j ? `<span class="marke rot">abgelaufen</span>` : x.bis-j<=2 ? `<span class="marke gelb">bald aufbrauchen</span>` : `<span class="marke gruen">gut</span>`;
+  return `<ul class="liste">${l.length?l.map(x=>`<li class="kasten"><div class="glas"><span><h3>${esc(x.name)} ${stand(x)}${x.beispiel?` <span class="marke">Beispiel</span>`:""}</h3>
+        <p class="hinweis">${esc(x.menge)}${x.menge?" · ":""}gut bis ${MONATE[x.bis%12]} ${Math.floor(x.bis/12)}</p></span>
+        <button class="knopf zweit klein" data-a="vweg" data-w="${esc(x.id)}">Aufgebraucht</button></div></li>`).join(""):`<li><p>Die Vorratskammer ist leer.</p></li>`}</ul>
+    <form id="vform" class="kasten" novalidate><h3>Neu einräumen</h3>
+      <div class="feld"><label for="v-name">Was ist es?</label><input id="v-name" data-v="name" value="${esc(n.name)}" placeholder="zum Beispiel: Apfelmus" autocomplete="off"></div>
+      <div class="feld"><label for="v-menge">Wie viel?</label><input id="v-menge" data-v="menge" value="${esc(n.menge)}" placeholder="zum Beispiel: 5 Gläser" autocomplete="off"></div>
+      <div class="zweispalt"><div class="feld"><label for="v-monat">Gut bis Monat</label><select id="v-monat" data-v="monat"><option value="">wählen</option>${MONATE.map((m,i)=>`<option value="${i}" ${String(n.monat)===String(i)?"selected":""}>${m}</option>`).join("")}</select></div>
+        <div class="feld"><label for="v-jahr">Jahr</label><select id="v-jahr" data-v="jahr"><option value="">wählen</option>${[0,1,2,3,4].map(i=>`<option value="${jahr+i}" ${String(n.jahr)===String(jahr+i)?"selected":""}>${jahr+i}</option>`).join("")}</select></div></div>
+      ${Z.vfehler?`<p class="fehler" role="alert">${esc(Z.vfehler)}</p>`:""}
+      <div class="reihe"><button class="knopf" type="submit">Ins Regal stellen</button></div></form>`;
+}
+function zeichnen(){
+  document.documentElement.style.setProperty("--gr", [17,19,22][Z.schrift]+"px");
+  const koerper = ({start, heft, rezept, neu, hilfe, panne, reste, planen, fest, back, woche, vorrat}[Z.ansicht]||start)();
+  document.getElementById("app").innerHTML = kopf()+`<main>${koerper}</main>`;
+  const h = HASH[Z.ansicht]||"";
+  if(location.hash.slice(1)!==h){ try{ history.replaceState(null,"",h?"#"+h:location.pathname+location.search); }catch(e){} }
+}
+function geh(a, oben=true){ still(); zaehle("bereich-"+a); Z.ansicht=a; Z.loeschen=false; if(a!=="rezept") Z.koch=null; zeichnen(); if(oben) window.scrollTo(0,0); }
+
+/* ---------- Bedienung ---------- */
+document.addEventListener("click", ev=>{
+  const b = ev.target.closest("[data-a]"); if(!b) return;
+  const a = b.dataset.a, w = b.dataset.w, r = finde(Z.rezept);
+  if(a==="geh") geh(w);
+  else if(a==="zurueck"){ if(Z.ansicht==="rezept"&&Z.koch!=null){ Z.koch=null; still(); zeichnen(); } else if(Z.ansicht==="panne"&&Z.panne.p!=null){ still(); Z.panne.p=null; zeichnen(); window.scrollTo(0,0); }
+    else if(Z.ansicht==="panne"&&Z.panne.g){ Z.panne.g=null; zeichnen(); window.scrollTo(0,0); }
+    else geh({rezept:"heft",neu:"heft",panne:"hilfe",reste:"hilfe",fest:"planen",back:"planen",woche:"planen",vorrat:"planen"}[Z.ansicht]||"start"); }
+  else if(a==="pg"){ Z.panne={g:w,p:null}; zeichnen(); window.scrollTo(0,0); }
+  else if(a==="pp"){ zaehle("panne-antwort"); Z.panne.p=+w; zeichnen(); window.scrollTo(0,0); }
+  else if(a==="pneu"){ still(); Z.panne={g:null,p:null}; zeichnen(); window.scrollTo(0,0); }
+  else if(a==="pvor"){ const g=HILFE.find(x=>x.id===Z.panne.g), p=g&&g.probleme[Z.panne.p]; if(p) vorlesen([p.frage+".", p.retten?"Jetzt noch retten. "+p.retten:"", ...p.ursachen.map(u=>u.fehler+". "+u.grund+" Beim nächsten Mal: "+u.besser)].join(" ")); }
+  else if(a==="rz"){ zaehle("reste-gewaehlt"); Z.reste = Z.reste.includes(w) ? Z.reste.filter(z=>z!==w) : Z.reste.concat(w); zeichnen(); }
+  else if(a==="fg"){ Z.fest.gaeste = Math.max(1,Math.min(16,Z.fest.gaeste+ +w)); sichern(); zeichnen(); }
+  else if(a==="fw"){ zaehle("fest-gericht-gewaehlt"); Z.fest.wahl = Z.fest.wahl.includes(w) ? Z.fest.wahl.filter(z=>z!==w) : Z.fest.wahl.concat(w); sichern(); zeichnen(); }
+  else if(a==="bm"){ zaehle("back-sorte-gewaehlt"); const [id,d] = w.split("|"); Z.back[id] = Math.max(0,Math.min(4,(Z.back[id]||0)+ +d)); sichern(); zeichnen(); }
+  else if(a==="vweg"){ Z.vorrat = Z.vorrat.filter(x=>x.id!==w); sichern(); zeichnen(); }
+  else if(a==="schrift"){ Z.schrift=+w; sichern(); zeichnen(); }
+  else if(a==="rezept"){ Z.rezept=w; geh("rezept"); }
+  else if(a==="menge"&&r){ zaehle("menge-umgerechnet"); Z.menge[r.id]=(Z.menge[r.id]??r.basis)+ +w; sichern(); zeichnen(); }
+  else if(a==="kstart"){ zaehle("kochen-gestartet"); Z.koch=0; zeichnen(); window.scrollTo(0,0); }
+  else if(a==="kschritt"&&r){ still(); Z.koch=Math.max(0,Math.min(r.schritte.length-1,Z.koch+ +w)); zeichnen(); }
+  else if(a==="kende"){ still(); Z.koch=null; zeichnen(); }
+  else if(a==="lies"&&r){ zaehle("vorlesen"); irmgardLiest(r, Z.koch); }
+  else if(a==="neu"){ Z.entwurf=null; fotoUrl=null; geh("neu"); }
+  else if(a==="tippen"){ Z.entwurf={titel:"",von:"",basis:4,zutaten:"",schritte:"",trick:""}; zeichnen(); }
+  else if(a==="verwerfen"){ Z.entwurf=null; fotoUrl=null; geh("heft"); }
+  else if(a==="weg1"){ Z.loeschen=true; zeichnen(); }
+  else if(a==="weg0"){ Z.loeschen=false; zeichnen(); }
+  else if(a==="weg2"&&r){ Z.eigene=Z.eigene.filter(x=>x.id!==r.id); delete Z.menge[r.id]; sichern(); geh("heft"); }
+});
+document.addEventListener("change", ev=>{
+  const t = ev.target;
+  if(t.dataset&&t.dataset.h!=null){ Z.haken[t.dataset.h] = t.checked; return; }
+  if(t.id==="fest-zeit"){ if(/^\d\d:\d\d$/.test(t.value)){ Z.fest.zeit = t.value; sichern(); zeichnen(); } return; }
+  if(ev.target.id!=="foto-wahl") return;
+  const d = ev.target.files&&ev.target.files[0]; if(!d) return;
+  const fr = new FileReader();
+  fr.onload = ()=>{ fotoUrl = fr.result; Z.entwurf = Object.assign({ausFoto:true}, ZETTEL_BEISPIEL); zeichnen(); window.scrollTo(0,0); };
+  fr.readAsDataURL(d);
+});
+document.addEventListener("input", ev=>{ const f = ev.target.dataset&&ev.target.dataset.f; if(f&&Z.entwurf) Z.entwurf[f]=ev.target.value; const v = ev.target.dataset&&ev.target.dataset.v; if(v) Z.vneu[v]=ev.target.value; });
+document.addEventListener("submit", ev=>{
+  ev.preventDefault();
+  if(ev.target.id==="vform"){
+    const n = Z.vneu;
+    Z.vfehler = !n.name.trim() ? "Bitte schreiben Sie auf, was es ist." : (n.monat===""||n.jahr==="") ? "Bitte wählen Sie Monat und Jahr, bis wann es gut ist." : "";
+    if(!Z.vfehler){ Z.vorrat.push({id:"v"+Date.now().toString(36), name:n.name.trim(), menge:n.menge.trim(), bis:+n.jahr*12+ +n.monat}); Z.vneu={name:"",menge:"",monat:"",jahr:""}; sichern(); zaehle("vorrat-eingetragen"); }
+    zeichnen(); return;
+  }
+  const e = Z.entwurf; if(!e) return;
+  const zutaten = e.zutaten.split("\n").map(zeileLesen).filter(Boolean);
+  const schritte = e.schritte.split("\n").map(s=>s.trim()).filter(Boolean);
+  const basis = Math.round(+e.basis);
+  e.fehler = !e.titel.trim() ? "Bitte geben Sie dem Rezept einen Namen."
+    : !(basis>=1&&basis<=24) ? "Bitte tragen Sie ein, für wie viele Personen das Rezept ist (1 bis 24)."
+    : !zutaten.length ? "Bitte schreiben Sie mindestens eine Zutat auf."
+    : !schritte.length ? "Bitte schreiben Sie mindestens einen Schritt auf." : "";
+  if(e.fehler){ zeichnen(); return; }
+  const id = "eigen-"+Date.now().toString(36);
+  Z.eigene.push({id, eigen:true, titel:e.titel.trim(), von:e.von.trim(), basis, einheit:"Personen", schritt:1, trick:e.trick.trim(), zutaten, schritte});
+  Z.entwurf=null; fotoUrl=null; Z.rezept=id; sichern(); zaehle("eigenes-rezept-gespeichert"); geh("rezept");
+});
+addEventListener("hashchange", ()=>{
+  const h = location.hash.slice(1), ziel = {"":"start",heft:"heft",hilfe:"hilfe",planen:"planen"}[h];
+  const jetzt = HASH[Z.ansicht]||"";
+  if(ziel && h!==jetzt) geh(ziel);
+});
+
+function los(daten){
+  laden(daten);
+  vorratStart();
+  zaehlerStart();
+  if(!daten||!daten.ansicht){ const z = {heft:"heft",hilfe:"hilfe",planen:"planen"}[location.hash.slice(1)]; if(z) Z.ansicht=z; }
+  zeichnen();
+}
+const heiss = window.claude && window.claude.hot;
+if(heiss){ heiss.snapshot(()=>Z); }
+if(heiss && heiss.ready) heiss.ready(los); else los((heiss&&heiss.data)||{});
+</script>
+</body>
+</html>
